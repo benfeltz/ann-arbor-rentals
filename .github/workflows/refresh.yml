@@ -1,0 +1,72 @@
+name: Refresh rents
+
+# Proposes new rents; never publishes them. Changes go to the `refresh` branch, which is
+# rebuilt on every run, and an issue carries the report with a link to open a pull request.
+on:
+  schedule:
+    - cron: '17 13 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: refresh
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TZ: America/Detroit
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Check the building sites
+        run: |
+          # Exit code 1 means some buildings couldn't be read; the report says which.
+          code=0
+          node scripts/refresh.js --save > "$RUNNER_TEMP/report.txt" 2>&1 || code=$?
+          cat "$RUNNER_TEMP/report.txt"
+          grep -q '^Read by script' "$RUNNER_TEMP/report.txt" || exit "$code"
+      - run: npm test
+      - name: Save the changes on the refresh branch
+        id: push
+        run: |
+          if git diff --quiet -- data; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c refresh
+          git commit -m "Refresh rents, $(date +%F)" -- data
+          git push --force origin refresh
+          echo "changed=1" >> "$GITHUB_OUTPUT"
+      - name: Report in an issue
+        env:
+          CHANGED: ${{ steps.push.outputs.changed }}
+        run: |
+          title='Rent refresh'
+          body="$RUNNER_TEMP/body.md"
+          {
+            if [ -n "$CHANGED" ]; then
+              echo "**[Review the changes and open a pull request]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...refresh?expand=1)**. Merging it publishes them."
+            else
+              echo 'No rents could be read this time, so there is nothing to merge.'
+            fi
+            printf '\n```text\n'
+            grep -v -e '^Saved ' -e '^Nothing saved' "$RUNNER_TEMP/report.txt"
+            printf '```\n'
+          } > "$body"
+          open=$(gh issue list --state open --author 'app/github-actions' --limit 50 --json number,title --jq "[.[] | select(.title == \"$title\")][0].number // empty")
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body-file "$body"
+          else
+            gh issue create --title "$title" --body-file "$body"
+          fi

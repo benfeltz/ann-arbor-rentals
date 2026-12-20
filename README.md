@@ -38,4 +38,9 @@ Saved and ruled-out buildings, notes and "my point" are kept in the browser's st
 
 ## Refreshing listings
 
-Run by hand, from the companies' own sites only. Rents from Zillow and Apartments.com are leftovers from the first collection: replace them when a building's own site has a price, and don't refresh them from there. Read only pages that robots.txt allows, don't work around blocks, and publish facts and a link, never photos or descriptions.
+- `npm run refresh` checks the building sites a script can read and reports what changed. Add `-- --save` to write the changes, then review them, run the tests and push.
+- The **Refresh rents** workflow does the same every Monday, or on demand from the Actions tab. It puts changes on the `refresh` branch and reports in an issue. Nothing is published until you merge.
+- The report also lists the buildings that need a browser or a phone call, and how long each price has left before it's hidden.
+- To support another site, add a reader to `scripts/readers.js`. A result is held back if no rents are found or a rent moves more than 25%.
+
+Use the companies' own sites only. Rents from Zillow and Apartments.com are leftovers from the first collection: replace them when a building's own site has a price, and don't refresh them from there. Read only pages that robots.txt allows, don't work around blocks, and publish facts and a link, never photos or descriptions.

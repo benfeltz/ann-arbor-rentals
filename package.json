@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "layers": "node scripts/build-layers.js",
-    "shops": "node scripts/fetch-shops.js"
+    "shops": "node scripts/fetch-shops.js",
+    "refresh": "node scripts/refresh.js"
   },
   "dependencies": {
     "maplibre-gl": "^6.23.0"
