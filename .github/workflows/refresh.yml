@@ -1,7 +1,9 @@
 name: Refresh rents
 
 # Proposes new rents; never publishes them. Changes go to the `refresh` branch, which is
-# rebuilt on every run, and an issue carries the report with a link to open a pull request.
+# rebuilt on every run, with a pull request to review. If nothing could be read, it files an
+# issue instead. Opening pull requests needs the repo setting "Allow GitHub Actions to create
+# and approve pull requests".
 on:
   schedule:
     - cron: '17 13 * * 1'
@@ -10,6 +12,7 @@ on:
 permissions:
   contents: write
   issues: write
+  pull-requests: write
 
 concurrency:
   group: refresh
@@ -48,7 +51,7 @@ jobs:
           git commit -m "Refresh rents, $(date +%F)" -- data
           git push --force origin refresh
           echo "changed=1" >> "$GITHUB_OUTPUT"
-      - name: Report in an issue
+      - name: Open a pull request, or report in an issue
         env:
           CHANGED: ${{ steps.push.outputs.changed }}
         run: |
@@ -56,7 +59,7 @@ jobs:
           body="$RUNNER_TEMP/body.md"
           {
             if [ -n "$CHANGED" ]; then
-              echo "**[Review the changes and open a pull request]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...refresh?expand=1)**. Merging it publishes them."
+              echo 'Merging this publishes the new rents and dates. The tests passed before it was opened.'
             else
               echo 'No rents could be read this time, so there is nothing to merge.'
             fi
@@ -64,6 +67,15 @@ jobs:
             grep -v -e '^Saved ' -e '^Nothing saved' "$RUNNER_TEMP/report.txt"
             printf '```\n'
           } > "$body"
+          if [ -n "$CHANGED" ]; then
+            open=$(gh pr list --head refresh --base main --state open --json number --jq '.[0].number // empty')
+            if [ -n "$open" ]; then
+              gh api -X PATCH "repos/$GITHUB_REPOSITORY/pulls/$open" -F body=@"$body" --jq .html_url
+            else
+              gh pr create --base main --head refresh --title "$title" --body-file "$body"
+            fi
+            exit 0
+          fi
           open=$(gh issue list --state open --author 'app/github-actions' --limit 50 --json number,title --jq "[.[] | select(.title == \"$title\")][0].number // empty")
           if [ -n "$open" ]; then
             gh issue comment "$open" --body-file "$body"

@@ -39,7 +39,7 @@ Saved and ruled-out buildings, notes and "my point" are kept in the browser's st
 ## Refreshing listings
 
 - `npm run refresh` checks the building sites a script can read and reports what changed. Add `-- --save` to write the changes, then review them, run the tests and push.
-- The **Refresh rents** workflow does the same every Monday, or on demand from the Actions tab. It puts changes on the `refresh` branch and reports in an issue. Nothing is published until you merge.
+- The **Refresh rents** workflow does the same every Monday, or on demand from the Actions tab. It opens a pull request with the changes and the report, or updates the one already open. Nothing is published until you merge it. If no site could be read, it files an issue instead.
 - The report also lists the buildings that need a browser or a phone call, and how long each price has left before it's hidden.
 - To support another site, add a reader to `scripts/readers.js`. A result is held back if no rents are found or a rent moves more than 25%.
 
