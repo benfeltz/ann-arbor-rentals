@@ -435,5 +435,63 @@
    "Costco": 0.8,
    "Walmart": 3.7
   }
+ },
+ "GreenBrier": {
+  "in_city": true,
+  "neighborhood": "Glacier Higlands-Greenbrier",
+  "in_floodplain": false,
+  "bus_stop": "NB Green + Green Brier",
+  "bus_stop_mi": 0.17,
+  "bus_lines": [
+   "23",
+   "65",
+   "66"
+  ],
+  "park": "Greenbrier Park",
+  "park_mi": 0.13,
+  "shops_mi": {
+   "Whole Foods": 2.9,
+   "Target": 2.9,
+   "Costco": 5.5,
+   "Walmart": 7.9
+  }
+ },
+ "Pine Valley": {
+  "in_city": true,
+  "neighborhood": "Georgetown-Pine Valley",
+  "in_floodplain": false,
+  "bus_stop": "Packard + Pine Valley",
+  "bus_stop_mi": 0.15,
+  "bus_lines": [
+   "5"
+  ],
+  "park": "Esch Park",
+  "park_mi": 0.15,
+  "shops_mi": {
+   "Whole Foods": 1.5,
+   "Target": 2.1,
+   "Costco": 1.7,
+   "Walmart": 4.3
+  }
+ },
+ "Glencoe Hills": {
+  "in_city": false,
+  "neighborhood": null,
+  "in_floodplain": false,
+  "bus_stop": "Glencoe Hills + Washtenaw",
+  "bus_stop_mi": 0.06,
+  "bus_lines": [
+   "4",
+   "66",
+   "67"
+  ],
+  "park": "Sylvan Park",
+  "park_mi": 0.64,
+  "shops_mi": {
+   "Whole Foods": 1.3,
+   "Target": 1.3,
+   "Costco": 4,
+   "Walmart": 5.5
+  }
  }
 }

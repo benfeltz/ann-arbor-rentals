@@ -736,6 +736,102 @@
     "price_url": "https://livetheharlan.com/floorplans/",
     "price_date": "2026-12-20"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.68923,
+     42.29874
+    ]
+   },
+   "properties": {
+    "name": "GreenBrier",
+    "address": "3615 GreenBrier Blvd, Ann Arbor, MI",
+    "area": "Northeast",
+    "beds": 2,
+    "rent_min": 1469,
+    "rent_max": 1559,
+    "rent_basis": "base",
+    "baths_min": 1,
+    "baths_max": 1,
+    "sqft_min": 887,
+    "sqft_max": 921,
+    "laundry": "unknown",
+    "parking": "Lighted covered parking",
+    "garage": false,
+    "availability": "Not shown; ask the building",
+    "special": "1 month free on 2-bedrooms, 2 months on select units, if you move in within 30 days",
+    "notes": "Heat is included.",
+    "price_source": "Building site",
+    "price_url": "https://www.slavikmanagement.com/property/green-brier/",
+    "price_date": "2026-12-20"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.72606,
+     42.25128
+    ]
+   },
+   "properties": {
+    "name": "Pine Valley",
+    "address": "1521 Pine Valley Blvd, Ann Arbor, MI",
+    "area": "Southeast",
+    "beds": 2,
+    "rent_min": 1500,
+    "rent_max": 2100,
+    "rent_basis": "base",
+    "baths_min": 1,
+    "baths_max": 1.5,
+    "sqft_min": 840,
+    "sqft_max": 1100,
+    "laundry": "some",
+    "parking": "Lit covered parking",
+    "garage": false,
+    "availability": "Not shown; ask the building",
+    "special": null,
+    "notes": "Heat is included. The $2,100 plan is a townhouse with its own washer and dryer; other homes share laundry rooms.",
+    "price_source": "Building site",
+    "price_url": "https://www.slavikmanagement.com/property/pine-valley/",
+    "price_date": "2026-12-20"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.6726,
+     42.25435
+    ]
+   },
+   "properties": {
+    "name": "Glencoe Hills",
+    "address": "2201 Glencoe Hills Dr, Ann Arbor, MI",
+    "area": "East",
+    "beds": 2,
+    "rent_min": 1249,
+    "rent_max": 1429,
+    "rent_basis": "base",
+    "baths_min": 1,
+    "baths_max": 1,
+    "sqft_min": 988,
+    "sqft_max": 1000,
+    "laundry": "unknown",
+    "parking": "Carport parking available",
+    "garage": false,
+    "availability": "Now to Apr 2, 2027",
+    "special": "Free through Dec 31 on select 2-bedrooms",
+    "notes": "The $1,249 rent is for one discounted home; the rest start at $1,349.",
+    "price_source": "Building site",
+    "price_url": "https://www.mckinley.com/apartments/michigan/ann-arbor/glencoe-hills/",
+    "price_date": "2026-12-20"
+   }
   }
  ]
 }

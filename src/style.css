@@ -18,6 +18,7 @@ nav { display: flex; gap: 20px; }
 nav a { display: flex; align-items: center; min-height: 44px; text-decoration: none; border-bottom: 2px solid transparent; }
 nav a[aria-current] { color: var(--ink); border-color: var(--acc); }
 
+.tier-0 { --tier: #d97706; }
 .tier-1 { --tier: #0f8a5f; }
 .tier-2 { --tier: #1d2bd8; }
 .tier-3 { --tier: #b4237a; }

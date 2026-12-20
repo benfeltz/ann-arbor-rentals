@@ -1,11 +1,12 @@
 export const TIERS = [
+  { id: 0, min: 0, label: 'Under $1,500' },
   { id: 1, min: 1500, label: '$1,500 to $1,999' },
   { id: 2, min: 2000, label: '$2,000 to $2,499' },
   { id: 3, min: 2500, label: '$2,500 to $3,000' },
 ]
 
 export const DEFAULTS = {
-  tiers: [1, 2, 3], max: 3000, area: '', baths: 0, sqft: 0,
+  tiers: TIERS.map((t) => t.id), max: 3000, area: '', baths: 0, sqft: 0,
   laundry: false, garage: false, bus: false, sort: 'rent',
 }
 
@@ -69,7 +70,10 @@ export function fromParams(p) {
     const n = Number(p.get(key))
     return p.has(key) && Number.isFinite(n) ? n : DEFAULTS[key]
   }
-  if (p.has('tiers')) f.tiers = p.get('tiers').split(',').map(Number).filter((t) => [1, 2, 3].includes(t))
+  if (p.has('tiers')) {
+    const chosen = p.get('tiers').split(',')
+    f.tiers = DEFAULTS.tiers.filter((t) => chosen.includes(String(t)))
+  }
   for (const key of ['max', 'baths', 'sqft']) f[key] = number(key)
   for (const key of ['laundry', 'garage', 'bus']) f[key] = p.get(key) === '1'
   f.area = p.get('area') ?? ''
@@ -92,7 +96,7 @@ export function findListingProblems(listings) {
     if (seen.has(l.name)) bad('listed twice')
     seen.add(l.name)
     if (!Number.isInteger(l.beds)) bad('bad beds')
-    if (!(l.rent_min >= 1500 && l.rent_min <= 3000)) bad('starting rent outside $1,500 to $3,000')
+    if (!(l.rent_min >= 1000 && l.rent_min <= 3000)) bad('starting rent outside $1,000 to $3,000')
     if (!(l.rent_max >= l.rent_min)) bad('rent range is backwards')
     for (const key of ['baths', 'sqft']) {
       const [min, max] = [l[`${key}_min`], l[`${key}_max`]]

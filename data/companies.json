@@ -351,7 +351,7 @@
   },
   {
     "property": "GreenBrier",
-    "in_listings": false,
+    "in_listings": true,
     "address": "3615 GreenBrier Blvd, Ann Arbor, MI 48105",
     "manager": "Slavik Management",
     "manager_url": "https://www.slavikmanagement.com",
@@ -360,21 +360,21 @@
     "robots": "allowed",
     "rents_in_html": "yes",
     "checked": "2026-12-20",
-    "notes": "2-bedrooms from $1,469 on the page; some plans fall just under $1,500.",
+    "notes": "2-bedrooms $1,469 to $1,559. Heat included.",
     "manager_confirmed": true
   },
   {
     "property": "Pine Valley",
-    "in_listings": false,
+    "in_listings": true,
     "address": "1521 Pine Valley Blvd, Ann Arbor, MI 48104",
     "manager": "Slavik Management",
     "manager_url": "https://www.slavikmanagement.com",
     "site_url": "https://www.slavikmanagement.com/property/pine-valley/",
-    "floorplans_url": null,
+    "floorplans_url": "https://www.slavikmanagement.com/property/pine-valley/",
     "robots": "allowed",
-    "rents_in_html": "unchecked",
+    "rents_in_html": "yes",
     "checked": "2026-12-20",
-    "notes": "Page linked from the Slavik site but not opened. Listing sites show 2-bedrooms around $1,580 to $1,630.",
+    "notes": "2-bedrooms $1,500 to $1,600, townhouse $2,100. Heat included.",
     "manager_confirmed": true
   },
   {
@@ -421,16 +421,16 @@
   },
   {
     "property": "Glencoe Hills",
-    "in_listings": false,
+    "in_listings": true,
     "address": "2201 Glencoe Hills Dr, Ann Arbor, MI 48108",
     "manager": "McKinley",
     "manager_url": "https://www.mckinley.com",
     "site_url": "https://www.mckinley.com/apartments/michigan/ann-arbor/glencoe-hills/",
     "floorplans_url": "https://www.mckinley.com/apartments/michigan/ann-arbor/glencoe-hills/",
     "robots": "allowed",
-    "rents_in_html": "unchecked",
+    "rents_in_html": "yes",
     "checked": "2026-12-20",
-    "notes": "Page found by search, not opened. 1-3 bedrooms; search text showed several 2-bedrooms below $1,500.",
+    "notes": "Unit-level rents are in embedded page data. Available 2-bedrooms $1,249 to $1,429.",
     "manager_confirmed": true
   },
   {

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
 import places from '../data/places.json'
 import {
-  DEFAULTS, filterListings, findListingProblems, fromGeoJSON, fromParams, miles, priceStatus, sortListings, toParams,
+  DEFAULTS, filterListings, findListingProblems, fromGeoJSON, fromParams, miles, priceStatus, sortListings, tierOf, toParams,
 } from '../src/listings.js'
 
 const published = fromGeoJSON(JSON.parse(readFileSync('data/listings.geojson', 'utf8'))).map((l) => ({ ...l, ...places[l.name] }))
@@ -32,11 +32,16 @@ test('the default filters show every published listing', () => {
 
 test('each filter keeps only listings that can match', () => {
   expect(names({})).toEqual(['Elm Court', 'Ash Place'])
+  expect(names({ tiers: [0] })).toEqual([])
   expect(names({ tiers: [3] })).toEqual(['Ash Place'])
   expect(names({ tiers: [] })).toEqual([])
   for (const f of [{ max: 2500 }, { area: 'West side' }, { baths: 2 }, { sqft: 1000 }, { laundry: true }, { garage: true }, { bus: true }]) {
     expect(names(f), JSON.stringify(f)).toEqual(['Elm Court'])
   }
+})
+
+test('tiers split at their starting rents', () => {
+  expect([1249, 1499, 1500, 1999, 2000, 2500, 3000].map((rent_min) => tierOf({ rent_min }))).toEqual([0, 0, 1, 1, 2, 3, 3])
 })
 
 test('sorting covers every order and puts unknown sizes last', () => {
@@ -50,7 +55,7 @@ test('sorting covers every order and puts unknown sizes last', () => {
 })
 
 test('a link restores the same filters, and bad values fall back', () => {
-  const f = { tiers: [1, 3], max: 2750, area: 'South, near Briarwood', baths: 1.5, sqft: 1000, laundry: true, garage: false, bus: true, sort: 'size' }
+  const f = { tiers: [0, 3], max: 2750, area: 'South, near Briarwood', baths: 1.5, sqft: 1000, laundry: true, garage: false, bus: true, sort: 'size' }
   expect(fromParams(new URLSearchParams(toParams(f).toString()))).toEqual(f)
   expect(fromParams(toParams({ ...f, tiers: [] })).tiers).toEqual([])
   expect(toParams(DEFAULTS).size).toBe(0)

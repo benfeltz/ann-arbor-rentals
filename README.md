@@ -1,6 +1,6 @@
 # Ann Arbor rentals
 
-A personal map of Ann Arbor apartments from $1,500 to $3,000 a month, with city data layers, plus a list of housing companies' own sites. Not a product, and not affiliated with any company listed.
+A personal map of Ann Arbor apartments up to $3,000 a month, with city data layers, plus a list of housing companies' own sites. Not a product, and not affiliated with any company listed.
 
     npm install
     npm run dev      # local site
