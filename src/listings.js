@@ -1,3 +1,5 @@
+import { monthlyCost } from './costs.js'
+
 export const TIERS = [
   { id: 0, min: 0, label: 'Under $1,500' },
   { id: 1, min: 1500, label: '$1,500 to $1,999' },
@@ -43,6 +45,7 @@ export function filterListings(listings, f) {
 const SORTS = {
   rent: (a, b) => a.rent_min - b.rent_min,
   rent_high: (a, b) => b.rent_min - a.rent_min,
+  cost: (a, b) => monthlyCost(a).min - monthlyCost(b).min,
   size: (a, b) => (b.sqft_max ?? 0) - (a.sqft_max ?? 0),
   bus: (a, b) => a.bus_stop_mi - b.bus_stop_mi,
 }
@@ -104,6 +107,8 @@ export function findListingProblems(listings) {
       if (!(min > 0 && max >= min)) bad(`bad ${key}`)
     }
     if (!['base', 'total'].includes(l.rent_basis)) bad('bad rent_basis')
+    if (l.required_fees !== null && !(l.rent_basis === 'base' && l.required_fees > 0)) bad('bad required_fees')
+    if (typeof l.heat_included !== 'boolean') bad('bad heat_included')
     if (!['yes', 'no', 'some', 'unknown'].includes(l.laundry)) bad('bad laundry')
     if (typeof l.garage !== 'boolean') bad('bad garage')
     if (!/^https:\/\/\S+$/.test(l.price_url)) bad('bad price_url')

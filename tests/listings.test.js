@@ -7,7 +7,7 @@ import {
 
 const published = fromGeoJSON(JSON.parse(readFileSync('data/listings.geojson', 'utf8'))).map((l) => ({ ...l, ...places[l.name] }))
 const elm = {
-  name: 'Elm Court', address: '1 Elm St', area: 'West side', beds: 2, rent_min: 1600, rent_max: 1700, rent_basis: 'base',
+  name: 'Elm Court', address: '1 Elm St', area: 'West side', beds: 2, rent_min: 1600, rent_max: 1700, rent_basis: 'base', required_fees: null, heat_included: false,
   baths_min: 1, baths_max: 2, sqft_min: 900, sqft_max: 1000, laundry: 'yes', parking: 'Garage', garage: true,
   availability: 'Now', bus_stop_mi: 0.1, price_url: 'https://example.com', price_date: '2026-12-20',
   lat: 42.28, lng: -83.74,
@@ -48,6 +48,8 @@ test('sorting covers every order and puts unknown sizes last', () => {
   const order = (sort, point) => sortListings([elm, ash], sort, point)[0].name
   expect(order('rent')).toBe('Elm Court')
   expect(order('rent_high')).toBe('Ash Place')
+  expect(order('cost')).toBe('Elm Court')
+  expect(sortListings([{ ...elm, name: 'Cold' }, { ...elm, name: 'Warm', rent_min: 1620, heat_included: true }], 'cost')[0].name).toBe('Warm')
   expect(order('size')).toBe('Elm Court')
   expect(order('bus')).toBe('Elm Court')
   expect(order('distance', { lat: 42.31, lng: -83.74 })).toBe('Ash Place')
@@ -77,7 +79,7 @@ test('data problems are reported by name', () => {
   expect(findListingProblems([elm])).toEqual([])
   expect(findListingProblems([ash])).toEqual([])
   expect(findListingProblems([elm, elm])).toEqual(['Elm Court: listed twice'])
-  for (const change of [{ rent_min: 900 }, { rent_max: 100 }, { lat: 40 }, { price_url: 'javascript:x' }, { price_date: 'today' }, { sqft_min: 1100 }, { beds: '2' }]) {
+  for (const change of [{ rent_min: 900 }, { rent_max: 100 }, { lat: 40 }, { price_url: 'javascript:x' }, { price_date: 'today' }, { sqft_min: 1100 }, { beds: '2' }, { required_fees: 0 }, { rent_basis: 'total', required_fees: 50 }, { heat_included: 'yes' }]) {
     expect(findListingProblems([{ ...elm, ...change }]), JSON.stringify(change)).toHaveLength(1)
   }
 })

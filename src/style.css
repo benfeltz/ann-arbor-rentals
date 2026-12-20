@@ -67,9 +67,9 @@ nav a[aria-current] { color: var(--ink); border-color: var(--acc); }
 #tiers label, .checks label { display: flex; align-items: center; gap: 8px; min-height: 36px; color: var(--ink); font-size: 15px; }
 .row { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; }
 .row #count { flex: 1; align-self: center; }
-#more summary, #layers summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 600; }
-#more summary::before, #layers summary::before { content: '+'; width: 1.2em; }
-#more[open] summary::before, #layers[open] summary::before { content: '−'; }
+#more summary, #layers summary, #estimates summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 600; }
+#more summary::before, #layers summary::before, #estimates summary::before { content: '+'; width: 1.2em; }
+#more[open] summary::before, #layers[open] summary::before, #estimates[open] summary::before { content: '−'; }
 
 #listings { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 12px; }
 .card { padding: 12px 14px; border: 1px solid var(--line); border-left: 5px solid var(--tier); border-radius: 8px; }
@@ -78,6 +78,7 @@ nav a[aria-current] { color: var(--ink); border-color: var(--acc); }
 .name { min-height: 32px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .name:hover { text-decoration: underline; }
 .rent { font-size: 20px; font-weight: 600; }
+.estimate { font-size: 14px; }
 .warn { font-size: 14px; color: light-dark(#a1430b, #ffb27a); }
 .card dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; margin: 8px 0; font-size: 14px; }
 .card dt { color: var(--mute); }

@@ -27,6 +27,7 @@
           <select name="sort">
             <option value="rent">Rent, low to high</option>
             <option value="rent_high">Rent, high to low</option>
+            <option value="cost">Estimated cost, low to high</option>
             <option value="size">Largest first</option>
             <option value="bus">Closest to a bus stop</option>
             <option value="distance">Closest to my point</option>
@@ -68,6 +69,12 @@
       <div class="row"><p id="count" role="status"></p><button type="button" id="reset" hidden>Clear filters</button></div>
     </form>
     <ul id="listings"></ul>
+    <details id="estimates">
+      <summary>How monthly estimates work</summary>
+      <p>Each estimate is the building’s lowest rent, plus any required fees it publishes, plus typical utilities for a 2-bedroom apartment.</p>
+      <p>The low end assumes you pay for gas and electric only. The high end assumes an all-electric home where you also pay for water, sewer and trash. Where heat is included, both ends leave it out, and the low end leaves out hot water too. Most buildings don’t say which utilities you pay, so ask.</p>
+      <p>Utility amounts are averages from the <a href="https://detroitmi.gov/sites/detroitmi.localhost/files/2026-01/Region%20D%20Utility%20Schedule_Dec%202025.pdf">state housing agency’s schedule</a> for a region that includes Washtenaw County, effective Dec 2, 2025. Estimates leave out internet, parking, pets, one-time fees, unknown fees and special offers.</p>
+    </details>
     <p class="meta">All are 2-bedrooms. Your shortlist and notes stay in this browser; they aren’t shared or copied to your other devices. Rents change quickly, so confirm with the building. Distances are straight lines. City layers stop at the city limits. Transit scheduling, geographic, and real-time data provided by permission of AAATA/TheRide. Stores from OpenStreetMap.</p>
   </section>
 </main>

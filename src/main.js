@@ -1,6 +1,7 @@
 import raw from '../data/listings.geojson?raw'
 import companies from '../data/companies.json'
 import places from '../data/places.json'
+import { monthlyCost } from './costs.js'
 import { el, link } from './dom.js'
 import {
   DEFAULTS, TIERS, filterListings, fromGeoJSON, fromParams, miles, priceStatus, sortListings, tierOf, toParams,
@@ -84,9 +85,13 @@ const LAUNDRY = { yes: 'In unit', no: 'Shared', some: 'In some units', unknown: 
 function rentLines(l) {
   const status = priceStatus(l.price_date, today)
   if (status === 'expired') return [el('p', 'rent', 'Rent out of date'), el('p', 'warn', `Last seen ${day(l.price_date)}. Check with the building.`)]
+  const cost = monthlyCost(l)
+  const fees = l.rent_basis === 'total' ? 'Includes required fees'
+    : l.required_fees ? `Base rent, plus ${money(l.required_fees)} a month in required fees` : 'Base rent, required fees unknown'
   const lines = [
     el('p', 'rent', range(l.rent_min, l.rent_max, money)),
-    el('p', 'meta', `${l.rent_basis === 'total' ? 'Includes required fees' : 'Base rent, fees extra'} · as of ${day(l.price_date)}`),
+    el('p', 'meta', `${fees} · as of ${day(l.price_date)}`),
+    el('p', 'estimate', `Estimate from the lowest rent: ${range(cost.min, cost.max, money)} with ${l.required_fees ? 'fees and utilities' : 'utilities'}`),
   ]
   if (status === 'old') lines.push(el('p', 'warn', 'This price is over 30 days old.'))
   return lines
@@ -129,6 +134,7 @@ function card(l) {
   fact('Size', l.sqft_min ? `${range(l.sqft_min, l.sqft_max, number)} sq ft` : 'Not listed')
   fact('Baths', l.baths_min ? range(l.baths_min, l.baths_max, number) : 'Not listed')
   fact('Laundry', LAUNDRY[l.laundry])
+  fact('Heat', l.heat_included && 'Included in rent')
   fact('Parking', l.parking)
   fact('Available', l.availability)
   fact('Area', l.in_city ? l.neighborhood : 'Outside city limits')

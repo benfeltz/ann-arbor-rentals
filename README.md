@@ -28,6 +28,10 @@ After adding a listing, or changing the stores or anything in `layers/`, run `np
 
 TheRide requires its feed to be updated within three business days of a new release. Replace `layers/transit/theride_google_transit.zip` and run `npm run layers`.
 
+## Monthly estimates
+
+`src/costs.js` adds typical utilities to each building's lowest rent, using the state housing agency's Region D schedule effective 2025-12-02. Replace the amounts there, and the date and link in `index.html`, when a newer schedule comes out. In the listing data, `required_fees` is the monthly amount a building publishes on top of base rent, or null when it's unknown or already included.
+
 ## Shortlist
 
 Saved and ruled-out buildings, notes and "my point" are kept in the browser's storage. They never go in the link, the repo or to another device.
