@@ -192,7 +192,7 @@
     "robots": "allowed",
     "rents_in_html": "no",
     "checked": "2026-12-20",
-    "notes": "robots.txt holds only a sitemap line, no restrictions. Offer shown: 1 month free on lofts until 2026-12-31. Floor plan page showed no 2-bedroom rents in a browser on 2026-12-20.",
+    "notes": "Rents need a browser: press \"View all\" on the floor plan page. 2-bedrooms from $2,136. Offer shown: 1 month free on lofts until 2026-12-31.",
     "manager_confirmed": false
   },
   {
@@ -323,7 +323,7 @@
   },
   {
     "property": "Briar Cove Terrace",
-    "in_listings": false,
+    "in_listings": true,
     "address": "650 Waymarket Dr, Ann Arbor, MI 48103",
     "manager": "Beztak",
     "manager_url": "https://beztak.com",
@@ -332,12 +332,12 @@
     "robots": "allowed",
     "rents_in_html": "no",
     "checked": "2026-12-20",
-    "notes": "1 to 3 bedrooms. Beztak's portfolio page showed rents from $1,509. robots.txt holds only a sitemap line.",
+    "notes": "Rents need a browser: press \"View all\" on the floor plan page. 2-bedrooms from $1,781, 3-bedrooms from $2,007.",
     "manager_confirmed": true
   },
   {
-    "property": "Woodbury Gardens Apartments & Townhomes",
-    "in_listings": false,
+    "property": "Woodbury Gardens",
+    "in_listings": true,
     "address": "1245 Astor Ave, Ann Arbor, MI 48104",
     "manager": "Woodbury Management",
     "manager_url": null,
@@ -346,7 +346,7 @@
     "robots": "allowed",
     "rents_in_html": "no",
     "checked": "2026-12-20",
-    "notes": "1-2 bedroom apartments and 2-3 bedroom townhomes. Manager from a search summary only.",
+    "notes": "Rents need a browser. 2-bedroom apartments $1,571 to $1,891, 3-bedroom townhouses from $2,006. Manager from a search summary only.",
     "manager_confirmed": false
   },
   {
@@ -407,16 +407,16 @@
   },
   {
     "property": "Meadowbrook Village",
-    "in_listings": false,
+    "in_listings": true,
     "address": "1550 Brookfield Dr, Ann Arbor, MI",
     "manager": "McKinley",
     "manager_url": "https://www.mckinley.com",
     "site_url": "https://www.mckinley.com/apartments/michigan/ann-arbor/meadowbrook-village/",
     "floorplans_url": "https://www.mckinley.com/apartments/michigan/ann-arbor/meadowbrook-village/",
     "robots": "allowed",
-    "rents_in_html": "unchecked",
+    "rents_in_html": "yes",
     "checked": "2026-12-20",
-    "notes": "Page found by search, not opened. Search text showed 2-bedrooms around $1,749 to $2,099.",
+    "notes": "Unit-level rents are in embedded page data. Two 2-bedrooms open, $1,749 and $1,909.",
     "manager_confirmed": true
   },
   {

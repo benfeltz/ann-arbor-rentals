@@ -32,10 +32,18 @@
             <option value="distance">Closest to my point</option>
           </select>
         </label>
+        <label>Show
+          <select name="show">
+            <option value="open">All but ruled out</option>
+            <option value="saved">Saved</option>
+            <option value="ruled_out">Ruled out</option>
+          </select>
+        </label>
         <button type="button" id="set-point">Set my point</button>
         <button type="button" id="clear-point" hidden>Remove my point</button>
       </div>
       <p id="point-help" class="meta" role="status"></p>
+      <p id="save-warning" class="warn" role="status"></p>
       <details id="more">
         <summary>Filters</summary>
         <fieldset id="tiers"><legend>Starting rent</legend></fieldset>
@@ -60,7 +68,7 @@
       <div class="row"><p id="count" role="status"></p><button type="button" id="reset" hidden>Clear filters</button></div>
     </form>
     <ul id="listings"></ul>
-    <p class="meta">All are 2-bedrooms. Rents change quickly, so confirm with the building. Distances are straight lines. City layers stop at the city limits. Transit scheduling, geographic, and real-time data provided by permission of AAATA/TheRide. Stores from OpenStreetMap.</p>
+    <p class="meta">All are 2-bedrooms. Your shortlist and notes stay in this browser; they aren’t shared or copied to your other devices. Rents change quickly, so confirm with the building. Distances are straight lines. City layers stop at the city limits. Transit scheduling, geographic, and real-time data provided by permission of AAATA/TheRide. Stores from OpenStreetMap.</p>
   </section>
 </main>
 <script type="module" src="/src/main.js"></script>

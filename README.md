@@ -28,6 +28,10 @@ After adding a listing, or changing the stores or anything in `layers/`, run `np
 
 TheRide requires its feed to be updated within three business days of a new release. Replace `layers/transit/theride_google_transit.zip` and run `npm run layers`.
 
+## Shortlist
+
+Saved and ruled-out buildings, notes and "my point" are kept in the browser's storage. They never go in the link, the repo or to another device.
+
 ## Refreshing listings
 
 Run by hand, from the companies' own sites only. Rents from Zillow and Apartments.com are leftovers from the first collection: replace them when a building's own site has a price, and don't refresh them from there. Read only pages that robots.txt allows, don't work around blocks, and publish facts and a link, never photos or descriptions.

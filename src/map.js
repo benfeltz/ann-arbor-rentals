@@ -51,7 +51,6 @@ export function createMap({ listings, view, setStatus, onPick, onClick, onMove }
     const pin = el('button', `pin tier-${tierOf(l)}`)
     pin.type = 'button'
     pin.title = l.name
-    pin.setAttribute('aria-label', l.name)
     pin.addEventListener('click', (e) => {
       e.stopPropagation()
       onPick(l.name)
@@ -63,11 +62,13 @@ export function createMap({ listings, view, setStatus, onPick, onClick, onMove }
   let pointMarker = null
   return {
     overlays,
-    show(visible, selected) {
+    show(visible, selected, saved) {
       const names = new Set(visible.map((l) => l.name))
       for (const { listing, pin } of pins) {
         pin.hidden = !names.has(listing.name)
         pin.setAttribute('aria-pressed', String(listing.name === selected))
+        pin.classList.toggle('saved', saved.has(listing.name))
+        pin.setAttribute('aria-label', saved.has(listing.name) ? `${listing.name}, saved` : listing.name)
       }
     },
     reveal(listing) {

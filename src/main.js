@@ -8,8 +8,10 @@ import {
 import { createLayerPanel } from './layer-panel.js'
 import { layersFromParam, layersToParam } from './layers.js'
 import { createMap } from './map.js'
+import { inView, parseShortlist, update } from './shortlist.js'
 
 const POINT_KEY = 'my-point'
+const SHORTLIST_KEY = 'shortlist'
 const $ = (id) => document.getElementById(id)
 const form = $('filters')
 const listings = fromGeoJSON(JSON.parse(raw)).map((l) => ({ ...l, ...places[l.name] }))
@@ -21,6 +23,8 @@ let filters = fromParams(params)
 let selected = listings.some((l) => l.name === params.get('building')) ? params.get('building') : null
 let view = readView(params.get('map'))
 let point = readPoint()
+let shortlist = readShortlist()
+let show = 'open'
 let picking = false
 let busLine = params.get('line') ?? ''
 const layersOn = layersFromParam(params.get('layers'))
@@ -52,6 +56,26 @@ function savePoint(next) {
   map?.setPoint(point)
 }
 
+function readShortlist() {
+  try {
+    return parseShortlist(localStorage.getItem(SHORTLIST_KEY))
+  } catch {
+    return {}
+  }
+}
+
+function changeShortlist(name, change) {
+  // Start from what's stored, so another open tab's changes aren't lost.
+  const stored = readShortlist()
+  shortlist = update(Object.keys(stored).length ? stored : shortlist, name, change)
+  try {
+    localStorage.setItem(SHORTLIST_KEY, JSON.stringify(shortlist))
+    $('save-warning').textContent = ''
+  } catch {
+    $('save-warning').textContent = 'This browser isn’t storing data, so your shortlist will be lost when you close the page.'
+  }
+}
+
 const money = (n) => `$${n.toLocaleString('en-US')}`
 const range = (min, max, format) => (min === max ? format(min) : `${format(min)} to ${format(max)}`)
 const day = (iso) => new Date(`${iso}T12:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
@@ -66,6 +90,28 @@ function rentLines(l) {
   ]
   if (status === 'old') lines.push(el('p', 'warn', 'This price is over 30 days old.'))
   return lines
+}
+
+function shortlistControls(l) {
+  const { mark = null, note = '' } = shortlist[l.name] ?? {}
+  const toggle = (value, on, off) => {
+    const button = el('button', '', mark === value ? on : off)
+    button.type = 'button'
+    button.dataset.action = value
+    button.setAttribute('aria-label', `${mark === value ? on : off}: ${l.name}`)
+    button.addEventListener('click', () => {
+      changeShortlist(l.name, { mark: mark === value ? null : value })
+      render()
+    })
+    return button
+  }
+  const text = el('textarea')
+  text.value = note
+  text.rows = 2
+  text.placeholder = 'Add a private note'
+  text.setAttribute('aria-label', `Private note about ${l.name}`)
+  text.addEventListener('input', () => changeShortlist(l.name, { note: text.value }))
+  return el('div', 'shortlist', toggle('saved', '★ Saved', '☆ Save'), toggle('ruled_out', 'Put back', 'Rule out'), text)
 }
 
 function card(l) {
@@ -86,7 +132,7 @@ function card(l) {
   fact('Parking', l.parking)
   fact('Available', l.availability)
   fact('Area', l.in_city ? l.neighborhood : 'Outside city limits')
-  fact('Bus', `${l.bus_stop_mi} mi to ${l.bus_stop}${l.bus_lines.length ? ` · lines ${l.bus_lines.join(', ')}` : ''}`)
+  fact('Bus', `${l.bus_stop_mi} mi to ${l.bus_stop}${l.bus_lines.length ? ` · ${l.bus_lines.length === 1 ? 'line' : 'lines'} ${l.bus_lines.join(', ')}` : ''}`)
   fact('Park', `${l.park_mi} mi to ${l.park}`)
   fact('Shopping', Object.entries(l.shops_mi).map(([shop, mi]) => `${shop} ${mi} mi`).join(' · '))
   fact('Flooding', l.in_floodplain && 'The pin is in a mapped floodplain')
@@ -100,7 +146,7 @@ function card(l) {
   const where = [l.area, l.address.replace(/, Ann Arbor, MI$/, ''), point && `${miles(l, point).toFixed(1)} mi from my point`]
   const item = el('li', `card tier-${tierOf(l)}`, el('h2', '', name), el('p', 'meta', where.filter(Boolean).join(' · ')), ...rentLines(l), facts)
   if (l.notes) item.append(el('p', '', l.notes))
-  item.append(links)
+  item.append(links, shortlistControls(l))
   item.dataset.name = l.name
   return item
 }
@@ -111,8 +157,12 @@ function pick(name) {
 }
 
 function render() {
-  const visible = sortListings(filterListings(listings, filters), filters.sort, point)
+  const visible = sortListings(filterListings(inView(listings, shortlist, show), filters), filters.sort, point)
+  const marked = (mark) => inView(listings, shortlist, mark).length
   $('count').textContent = `${visible.length} of ${listings.length} buildings`
+  for (const [value, label] of [['saved', 'Saved'], ['ruled_out', 'Ruled out']]) {
+    form.elements.show.querySelector(`[value=${value}]`).textContent = `${label} (${marked(value)})`
+  }
   $('max-text').textContent = money(filters.max)
   $('reset').hidden = toParams({ ...filters, sort: DEFAULTS.sort }).size === 0
   $('clear-point').hidden = !point
@@ -121,10 +171,19 @@ function render() {
   if (picking) $('point-help').textContent = 'Click the map to place your point. It’s saved only in this browser.'
   else $('point-help').textContent = ''
 
-  const focused = document.activeElement?.closest?.('.card')?.dataset.name
-  $('listings').replaceChildren(...(visible.length ? visible.map(card) : [el('li', 'empty', 'No buildings match these filters.')]))
-  if (focused) cardFor(focused)?.querySelector('.name').focus({ preventScroll: true })
-  map?.show(visible, selected)
+  const focused = document.activeElement?.closest?.('.card')
+  const action = document.activeElement?.dataset.action
+  const position = focused ? [...$('listings').children].indexOf(focused) : -1
+  const empty = show === 'saved' && !marked('saved') ? 'Nothing saved yet. Press Save on a building to add it.' : 'No buildings match.'
+  $('listings').replaceChildren(...(visible.length ? visible.map(card) : [el('li', 'empty', empty)]))
+  if (focused) {
+    // Keep the keyboard's place. When the card has gone, move to the one that took its spot.
+    const same = cardFor(focused.dataset.name)
+    const next = same ?? $('listings').children[Math.min(position, visible.length - 1)]
+    const target = (same && action && same.querySelector(`[data-action=${action}]`)) || next?.querySelector('.name') || form.elements.show
+    target.focus({ preventScroll: true })
+  }
+  map?.show(visible, selected, new Set(listings.filter((l) => shortlist[l.name]?.mark === 'saved').map((l) => l.name)))
   map?.setPicking(picking)
   saveLink()
 }
@@ -181,6 +240,7 @@ function fillForm() {
 
 function readForm() {
   const e = form.elements
+  show = e.show.value
   filters = {
     tiers: [...form.querySelectorAll('[name=tier]:checked')].map((box) => Number(box.value)),
     max: Number(e.max.value), area: e.area.value, baths: Number(e.baths.value), sqft: Number(e.sqft.value),
@@ -206,6 +266,11 @@ form.addEventListener('input', () => {
 $('reset').addEventListener('click', () => {
   filters = { ...DEFAULTS, sort: filters.sort }
   fillForm()
+  render()
+})
+addEventListener('storage', (e) => {
+  if (e.key !== SHORTLIST_KEY && e.key !== null) return
+  shortlist = readShortlist()
   render()
 })
 $('set-point').addEventListener('click', () => {

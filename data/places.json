@@ -493,5 +493,61 @@
    "Costco": 4,
    "Walmart": 5.5
   }
+ },
+ "Meadowbrook Village": {
+  "in_city": true,
+  "neighborhood": "Lansdowne",
+  "in_floodplain": false,
+  "bus_stop": "Ann Arbor Saline Rd + Brookfield",
+  "bus_stop_mi": 0.15,
+  "bus_lines": [
+   "25"
+  ],
+  "park": "Meadowbrook Park",
+  "park_mi": 0.07,
+  "shops_mi": {
+   "Whole Foods": 0.3,
+   "Target": 0.5,
+   "Costco": 1.6,
+   "Walmart": 4.4
+  }
+ },
+ "Briar Cove Terrace": {
+  "in_city": true,
+  "neighborhood": "Briarwood",
+  "in_floodplain": false,
+  "bus_stop": "Eisenhower + Waymarket",
+  "bus_stop_mi": 0.11,
+  "bus_lines": [
+   "25",
+   "67"
+  ],
+  "park": "Waymarket Park",
+  "park_mi": 0.1,
+  "shops_mi": {
+   "Whole Foods": 0.4,
+   "Target": 0.7,
+   "Costco": 1.1,
+   "Walmart": 3.9
+  }
+ },
+ "Woodbury Gardens": {
+  "in_city": true,
+  "neighborhood": "Woodbury-Rosewood-Jewett",
+  "in_floodplain": false,
+  "bus_stop": "Industrial + Asto",
+  "bus_stop_mi": 0.17,
+  "bus_lines": [
+   "6",
+   "64"
+  ],
+  "park": "Woodbury Park",
+  "park_mi": 0.06,
+  "shops_mi": {
+   "Whole Foods": 1.4,
+   "Target": 1.6,
+   "Costco": 2,
+   "Walmart": 4.7
+  }
  }
 }

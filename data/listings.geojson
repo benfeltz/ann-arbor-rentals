@@ -432,7 +432,7 @@
     "area": "Southwest",
     "beds": 2,
     "rent_min": 2136,
-    "rent_max": 2191,
+    "rent_max": 2153,
     "rent_basis": "base",
     "baths_min": 2,
     "baths_max": 2,
@@ -443,9 +443,9 @@
     "garage": true,
     "availability": "Now to Apr 8, 2027",
     "special": null,
-    "notes": "Larger 2-bedroom lofts run $3,619 and up.",
-    "price_source": "Zillow",
-    "price_url": "https://www.zillow.com/apartments/ann-arbor-mi/uptown-ann-arbor/Cjwyrb/",
+    "notes": "These are the starting rents of two plans. 2-bedroom lofts start at $3,619.",
+    "price_source": "Building site",
+    "price_url": "https://www.uptownannarbor.com/apartments/mi/ann-arbor/floor-plans",
     "price_date": "2026-12-20"
    }
   },
@@ -830,6 +830,102 @@
     "notes": "The $1,249 rent is for one discounted home; the rest start at $1,349.",
     "price_source": "Building site",
     "price_url": "https://www.mckinley.com/apartments/michigan/ann-arbor/glencoe-hills/",
+    "price_date": "2026-12-20"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.76345,
+     42.24876
+    ]
+   },
+   "properties": {
+    "name": "Meadowbrook Village",
+    "address": "1550 Brookfield Dr, Ann Arbor, MI",
+    "area": "Southwest",
+    "beds": 2,
+    "rent_min": 1749,
+    "rent_max": 1909,
+    "rent_basis": "base",
+    "baths_min": 2,
+    "baths_max": 2,
+    "sqft_min": 1100,
+    "sqft_max": 1100,
+    "laundry": "unknown",
+    "parking": "Assigned carports",
+    "garage": false,
+    "availability": "Jan 2 and Jan 8, 2027",
+    "special": null,
+    "notes": null,
+    "price_source": "Building site",
+    "price_url": "https://www.mckinley.com/apartments/michigan/ann-arbor/meadowbrook-village/",
+    "price_date": "2026-12-20"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.7565,
+     42.24296
+    ]
+   },
+   "properties": {
+    "name": "Briar Cove Terrace",
+    "address": "650 Waymarket Dr, Ann Arbor, MI",
+    "area": "South, near Briarwood",
+    "beds": 2,
+    "rent_min": 1781,
+    "rent_max": 1845,
+    "rent_basis": "base",
+    "baths_min": 2,
+    "baths_max": 2,
+    "sqft_min": 1162,
+    "sqft_max": 1228,
+    "laundry": "yes",
+    "parking": "Covered parking available",
+    "garage": false,
+    "availability": "Open homes on three plans",
+    "special": null,
+    "notes": "These are the starting rents of three plans; some homes may cost more.",
+    "price_source": "Building site",
+    "price_url": "https://www.briarcoveapts.com/apartments/mi/ann-arbor/floor-plans",
+    "price_date": "2026-12-20"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.73315,
+     42.25736
+    ]
+   },
+   "properties": {
+    "name": "Woodbury Gardens",
+    "address": "1245 Astor Ave, Ann Arbor, MI",
+    "area": "South",
+    "beds": 2,
+    "rent_min": 1571,
+    "rent_max": 1891,
+    "rent_basis": "base",
+    "baths_min": 1,
+    "baths_max": 1.5,
+    "sqft_min": 960,
+    "sqft_max": 960,
+    "laundry": "unknown",
+    "parking": "Free lots; carport $25 a month",
+    "garage": false,
+    "availability": "7 homes listed as available",
+    "special": null,
+    "notes": "Rent depends on lease length. Two-bedroom townhouses (1,280 sq ft) are also offered; call for the price.",
+    "price_source": "Building site",
+    "price_url": "https://www.woodburygardens.com/Floor-Plans.aspx",
     "price_date": "2026-12-20"
    }
   }
