@@ -1,0 +1,439 @@
+{
+ "Villas at Northstar": {
+  "in_city": true,
+  "neighborhood": "Northbury-Chapel Hill",
+  "in_floodplain": false,
+  "bus_stop": "Green + Nixon",
+  "bus_stop_mi": 0.09,
+  "bus_lines": [
+   "22",
+   "23"
+  ],
+  "park": "Oakwoods Nature Area",
+  "park_mi": 0.19,
+  "shops_mi": {
+   "Whole Foods": 4.2,
+   "Target": 3.2,
+   "Costco": 6.4,
+   "Walmart": 9.1
+  }
+ },
+ "Valley Ranch": {
+  "in_city": false,
+  "neighborhood": null,
+  "in_floodplain": false,
+  "bus_stop": "Briarwood Mall - Main Stop",
+  "bus_stop_mi": 0.47,
+  "bus_lines": [],
+  "park": "Waymarket Park",
+  "park_mi": 0.43,
+  "shops_mi": {
+   "Whole Foods": 0.9,
+   "Target": 1,
+   "Costco": 0.7,
+   "Walmart": 3.4
+  }
+ },
+ "Cambridge Club": {
+  "in_city": false,
+  "neighborhood": null,
+  "in_floodplain": false,
+  "bus_stop": "Meijer Jackson Rd",
+  "bus_stop_mi": 0.32,
+  "bus_lines": [],
+  "park": "Dolph Nature Area",
+  "park_mi": 2.06,
+  "shops_mi": {
+   "Whole Foods": 4.8,
+   "Target": 4.5,
+   "Costco": 6.1,
+   "Walmart": 8.4
+  }
+ },
+ "Traver Crossing": {
+  "in_city": true,
+  "neighborhood": "Northside",
+  "in_floodplain": false,
+  "bus_stop": "WB Plymouth + Pointe Ln",
+  "bus_stop_mi": 0.21,
+  "bus_lines": [
+   "23",
+   "65"
+  ],
+  "park": "Leslie Science and Nature Center",
+  "park_mi": 0.09,
+  "shops_mi": {
+   "Whole Foods": 3.2,
+   "Target": 1.5,
+   "Costco": 4.8,
+   "Walmart": 7.6
+  }
+ },
+ "Traver Courts": {
+  "in_city": true,
+  "neighborhood": "Glacier Higlands-Greenbrier",
+  "in_floodplain": false,
+  "bus_stop": "EB Glazier + Earhart",
+  "bus_stop_mi": 0.36,
+  "bus_lines": [],
+  "park": "Folkstone Park",
+  "park_mi": 0.16,
+  "shops_mi": {
+   "Whole Foods": 2.6,
+   "Target": 3.1,
+   "Costco": 5.4,
+   "Walmart": 7.7
+  }
+ },
+ "Arbor Club": {
+  "in_city": false,
+  "neighborhood": null,
+  "in_floodplain": false,
+  "bus_stop": "Scio Ridge + Chase",
+  "bus_stop_mi": 0.08,
+  "bus_lines": [
+   "26"
+  ],
+  "park": "Hansen Nature Area",
+  "park_mi": 0.24,
+  "shops_mi": {
+   "Whole Foods": 2.1,
+   "Target": 2,
+   "Costco": 3.6,
+   "Walmart": 6.2
+  }
+ },
+ "Arbor Landings": {
+  "in_city": true,
+  "neighborhood": "Abbott School",
+  "in_floodplain": false,
+  "bus_stop": "Dexter + Landings",
+  "bus_stop_mi": 0.05,
+  "bus_lines": [
+   "31"
+  ],
+  "park": "Evergreen Park",
+  "park_mi": 0.2,
+  "shops_mi": {
+   "Whole Foods": 3.4,
+   "Target": 2.9,
+   "Costco": 4.9,
+   "Walmart": 7.6
+  }
+ },
+ "Ivanhoe Apartments": {
+  "in_city": true,
+  "neighborhood": "Georgetown-Pine Valley",
+  "in_floodplain": false,
+  "bus_stop": "Packard + Pine Valley",
+  "bus_stop_mi": 0.09,
+  "bus_lines": [
+   "5"
+  ],
+  "park": "Esch Park",
+  "park_mi": 0.19,
+  "shops_mi": {
+   "Whole Foods": 1.4,
+   "Target": 2.1,
+   "Costco": 1.8,
+   "Walmart": 4.4
+  }
+ },
+ "Surrey Park": {
+  "in_city": true,
+  "neighborhood": "South Maple",
+  "in_floodplain": false,
+  "bus_stop": "Maple + Keystone",
+  "bus_stop_mi": 0.03,
+  "bus_lines": [
+   "27",
+   "28",
+   "32"
+  ],
+  "park": "Dicken Woods Nature Area",
+  "park_mi": 0.11,
+  "shops_mi": {
+   "Whole Foods": 1.5,
+   "Target": 1.4,
+   "Costco": 2.9,
+   "Walmart": 5.6
+  }
+ },
+ "ReNew Ann Arbor": {
+  "in_city": true,
+  "neighborhood": "Hidden Valley",
+  "in_floodplain": false,
+  "bus_stop": "Main + Ponds View",
+  "bus_stop_mi": 0.12,
+  "bus_lines": [
+   "25",
+   "67"
+  ],
+  "park": "Ward Park",
+  "park_mi": 0.07,
+  "shops_mi": {
+   "Whole Foods": 0.6,
+   "Target": 1.2,
+   "Costco": 1.3,
+   "Walmart": 4.2
+  }
+ },
+ "The Villas at Main Street": {
+  "in_city": true,
+  "neighborhood": "Hidden Valley",
+  "in_floodplain": false,
+  "bus_stop": "Main + Lake Village",
+  "bus_stop_mi": 0.12,
+  "bus_lines": [
+   "25"
+  ],
+  "park": "Ward Park",
+  "park_mi": 0.18,
+  "shops_mi": {
+   "Whole Foods": 0.6,
+   "Target": 1.3,
+   "Costco": 1.4,
+   "Walmart": 4.3
+  }
+ },
+ "The Highlands": {
+  "in_city": true,
+  "neighborhood": "Broadway-Riverside",
+  "in_floodplain": false,
+  "bus_stop": "WB Plymouth + Pointe Ln",
+  "bus_stop_mi": 0.18,
+  "bus_lines": [
+   "23",
+   "65"
+  ],
+  "park": "Cedar Bend Nature Area",
+  "park_mi": 0.29,
+  "shops_mi": {
+   "Whole Foods": 3,
+   "Target": 1.4,
+   "Costco": 4.7,
+   "Walmart": 7.5
+  }
+ },
+ "Ponds at Georgetown": {
+  "in_city": true,
+  "neighborhood": "Kimberly Hills",
+  "in_floodplain": false,
+  "bus_stop": "Packard + King George",
+  "bus_stop_mi": 0.1,
+  "bus_lines": [
+   "5"
+  ],
+  "park": "The Ponds Park",
+  "park_mi": 0.04,
+  "shops_mi": {
+   "Whole Foods": 1.3,
+   "Target": 2.3,
+   "Costco": 1.8,
+   "Walmart": 4.3
+  }
+ },
+ "Uptown Ann Arbor": {
+  "in_city": false,
+  "neighborhood": null,
+  "in_floodplain": false,
+  "bus_stop": "OakValley + Ann Arbor-Saline",
+  "bus_stop_mi": 0.11,
+  "bus_lines": [
+   "25",
+   "27"
+  ],
+  "park": "Eisenhower Park",
+  "park_mi": 0.77,
+  "shops_mi": {
+   "Whole Foods": 0.9,
+   "Target": 0.3,
+   "Costco": 1.6,
+   "Walmart": 4
+  }
+ },
+ "The Emerson": {
+  "in_city": true,
+  "neighborhood": "Briarwood",
+  "in_floodplain": false,
+  "bus_stop": "Eisenhower + Signature",
+  "bus_stop_mi": 0.22,
+  "bus_lines": [
+   "25",
+   "67"
+  ],
+  "park": "Waymarket Park",
+  "park_mi": 0.03,
+  "shops_mi": {
+   "Whole Foods": 0.5,
+   "Target": 0.7,
+   "Costco": 1,
+   "Walmart": 3.8
+  }
+ },
+ "Woodview Commons": {
+  "in_city": false,
+  "neighborhood": null,
+  "in_floodplain": false,
+  "bus_stop": "Meijer Jackson Rd",
+  "bus_stop_mi": 1.65,
+  "bus_lines": [],
+  "park": "Dolph Nature Area",
+  "park_mi": 3.93,
+  "shops_mi": {
+   "Whole Foods": 6.6,
+   "Target": 6.2,
+   "Costco": 7.9,
+   "Walmart": 10
+  }
+ },
+ "The Haven of Ann Arbor": {
+  "in_city": false,
+  "neighborhood": null,
+  "in_floodplain": false,
+  "bus_stop": "WB Geddes + Dixboro",
+  "bus_stop_mi": 0.16,
+  "bus_lines": [
+   "3"
+  ],
+  "park": "Gallup Park",
+  "park_mi": 0.43,
+  "shops_mi": {
+   "Whole Foods": 1.8,
+   "Target": 2.8,
+   "Costco": 4.9,
+   "Walmart": 6.9
+  }
+ },
+ "Avant Apartments": {
+  "in_city": true,
+  "neighborhood": "South Maple",
+  "in_floodplain": false,
+  "bus_stop": "Pauline + South Maple",
+  "bus_stop_mi": 0.04,
+  "bus_lines": [
+   "27",
+   "28",
+   "32"
+  ],
+  "park": "Dicken Woods Nature Area",
+  "park_mi": 0.03,
+  "shops_mi": {
+   "Whole Foods": 1.6,
+   "Target": 1.6,
+   "Costco": 3,
+   "Walmart": 5.8
+  }
+ },
+ "Centerra Pointe": {
+  "in_city": false,
+  "neighborhood": null,
+  "in_floodplain": false,
+  "bus_stop": "Oak Valley + Silver Spring",
+  "bus_stop_mi": 0.06,
+  "bus_lines": [
+   "27"
+  ],
+  "park": "Eisenhower Park",
+  "park_mi": 0.07,
+  "shops_mi": {
+   "Whole Foods": 0.6,
+   "Target": 0.4,
+   "Costco": 2,
+   "Walmart": 4.6
+  }
+ },
+ "Beekman on Broadway": {
+  "in_city": true,
+  "neighborhood": "Broadway-Riverside",
+  "in_floodplain": false,
+  "bus_stop": "WB Maiden Ln + Charlotte",
+  "bus_stop_mi": 0.08,
+  "bus_lines": [
+   "22",
+   "23",
+   "63",
+   "65"
+  ],
+  "park": "Plymouth Parkway",
+  "park_mi": 0.04,
+  "shops_mi": {
+   "Whole Foods": 3,
+   "Target": 0.8,
+   "Costco": 4.2,
+   "Walmart": 7
+  }
+ },
+ "Plymouth Green": {
+  "in_city": true,
+  "neighborhood": "Orchard Hills-Maplewood",
+  "in_floodplain": false,
+  "bus_stop": "Plymouth + Green",
+  "bus_stop_mi": 0.07,
+  "bus_lines": [
+   "23",
+   "65"
+  ],
+  "park": "Sugarbush Park",
+  "park_mi": 0.37,
+  "shops_mi": {
+   "Whole Foods": 3.3,
+   "Target": 3,
+   "Costco": 5.8,
+   "Walmart": 8.3
+  }
+ },
+ "Ann Arbor City Club": {
+  "in_city": true,
+  "neighborhood": "Downtown",
+  "in_floodplain": false,
+  "bus_stop": "Huron  + First",
+  "bus_stop_mi": 0.1,
+  "bus_lines": [
+   "4",
+   "5",
+   "6",
+   "22",
+   "23",
+   "25",
+   "26",
+   "27",
+   "28",
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "61",
+   "104"
+  ],
+  "park": "West Park",
+  "park_mi": 0.21,
+  "shops_mi": {
+   "Whole Foods": 2.2,
+   "Target": 0.5,
+   "Costco": 3.5,
+   "Walmart": 6.4
+  }
+ },
+ "The Harlan": {
+  "in_city": true,
+  "neighborhood": "Briarwood",
+  "in_floodplain": false,
+  "bus_stop": "Plaza + Briarwood Circle",
+  "bus_stop_mi": 0.04,
+  "bus_lines": [
+   "6",
+   "62",
+   "67"
+  ],
+  "park": "Willow Nature Area",
+  "park_mi": 0.13,
+  "shops_mi": {
+   "Whole Foods": 0.9,
+   "Target": 1.4,
+   "Costco": 0.8,
+   "Walmart": 3.7
+  }
+ }
+}

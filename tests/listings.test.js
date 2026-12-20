@@ -1,14 +1,15 @@
 import { readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
+import places from '../data/places.json'
 import {
   DEFAULTS, filterListings, findListingProblems, fromGeoJSON, fromParams, miles, priceStatus, sortListings, toParams,
 } from '../src/listings.js'
 
-const published = fromGeoJSON(JSON.parse(readFileSync('data/listings.geojson', 'utf8')))
+const published = fromGeoJSON(JSON.parse(readFileSync('data/listings.geojson', 'utf8'))).map((l) => ({ ...l, ...places[l.name] }))
 const elm = {
   name: 'Elm Court', address: '1 Elm St', area: 'West side', beds: 2, rent_min: 1600, rent_max: 1700, rent_basis: 'base',
   baths_min: 1, baths_max: 2, sqft_min: 900, sqft_max: 1000, laundry: 'yes', parking: 'Garage', garage: true,
-  availability: 'Now', bus_stop_mi: 0.1, bus_routes: ['5'], price_url: 'https://example.com', price_date: '2026-12-20',
+  availability: 'Now', bus_stop_mi: 0.1, price_url: 'https://example.com', price_date: '2026-12-20',
   lat: 42.28, lng: -83.74,
 }
 const ash = { ...elm, name: 'Ash Place', area: 'Downtown', rent_min: 2600, rent_max: 3200, baths_min: null, baths_max: null,
@@ -18,6 +19,11 @@ const names = (f) => filterListings([elm, ash], { ...DEFAULTS, ...f }).map((l) =
 test('the published listings have no problems', () => {
   expect(published.length).toBeGreaterThan(0)
   expect(findListingProblems(published)).toEqual([])
+})
+
+test('every published listing has its surroundings worked out', () => {
+  // If this fails, run `npm run layers`.
+  expect(Object.keys(places).sort()).toEqual(published.map((l) => l.name).sort())
 })
 
 test('the default filters show every published listing', () => {

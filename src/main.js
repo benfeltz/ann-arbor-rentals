@@ -1,15 +1,18 @@
 import raw from '../data/listings.geojson?raw'
 import companies from '../data/companies.json'
+import places from '../data/places.json'
 import { el, link } from './dom.js'
 import {
   DEFAULTS, TIERS, filterListings, fromGeoJSON, fromParams, miles, priceStatus, sortListings, tierOf, toParams,
 } from './listings.js'
+import { createLayerPanel } from './layer-panel.js'
+import { layersFromParam, layersToParam } from './layers.js'
 import { createMap } from './map.js'
 
 const POINT_KEY = 'my-point'
 const $ = (id) => document.getElementById(id)
 const form = $('filters')
-const listings = fromGeoJSON(JSON.parse(raw))
+const listings = fromGeoJSON(JSON.parse(raw)).map((l) => ({ ...l, ...places[l.name] }))
 const companyOf = new Map(companies.map((c) => [c.property, c]))
 const today = new Date().toLocaleDateString('en-CA')
 
@@ -19,6 +22,8 @@ let selected = listings.some((l) => l.name === params.get('building')) ? params.
 let view = readView(params.get('map'))
 let point = readPoint()
 let picking = false
+let busLine = params.get('line') ?? ''
+const layersOn = layersFromParam(params.get('layers'))
 let map = null
 
 function readView(text) {
@@ -80,7 +85,11 @@ function card(l) {
   fact('Laundry', LAUNDRY[l.laundry])
   fact('Parking', l.parking)
   fact('Available', l.availability)
-  fact('Bus', `${l.bus_stop_mi} mi to the nearest stop${l.bus_routes.length ? ` · lines ${l.bus_routes.join(', ')}` : ''}`)
+  fact('Area', l.in_city ? l.neighborhood : 'Outside city limits')
+  fact('Bus', `${l.bus_stop_mi} mi to ${l.bus_stop}${l.bus_lines.length ? ` · lines ${l.bus_lines.join(', ')}` : ''}`)
+  fact('Park', `${l.park_mi} mi to ${l.park}`)
+  fact('Shopping', Object.entries(l.shops_mi).map(([shop, mi]) => `${shop} ${mi} mi`).join(' · '))
+  fact('Flooding', l.in_floodplain && 'The pin is in a mapped floodplain')
   fact('Offer', l.special)
 
   const company = companyOf.get(l.name)
@@ -127,8 +136,41 @@ function saveLink() {
   // The distance sort means nothing to anyone without the point.
   if (filters.sort === 'distance') p.delete('sort')
   if (selected) p.set('building', selected)
+  const layers = layersToParam(layersOn)
+  if (layers) p.set('layers', layers)
+  if (busLine) p.set('line', busLine)
   if (view) p.set('map', `${view.zoom.toFixed(2)}/${view.lat.toFixed(4)}/${view.lng.toFixed(4)}`)
   history.replaceState(null, '', p.size ? `?${p}` : location.pathname)
+}
+
+function startLayers(overlays) {
+  const setBusLines = createLayerPanel($('layer-list'), {
+    on: layersOn,
+    busLine,
+    async onToggle(id, on) {
+      layersOn[on ? 'add' : 'delete'](id)
+      saveLink()
+      if (!on) return overlays.hide(id)
+      await overlays.show(id)
+      if (id === 'bus-routes') listBusLines(await overlays.load(id))
+    },
+    onBusLine(line) {
+      busLine = line
+      overlays.setBusLine(line)
+      saveLink()
+    },
+  })
+  let listed = false
+  function listBusLines(data) {
+    if (listed) return
+    listed = true
+    const routes = data.features.map((f) => f.properties)
+    if (!routes.some((r) => r.line === busLine)) busLine = ''
+    setBusLines(routes)
+    overlays.setBusLine(busLine)
+    saveLink()
+  }
+  $('layers').open = matchMedia('(min-width: 801px)').matches
 }
 
 function fillForm() {
@@ -188,10 +230,11 @@ try {
       if (selected) cardFor(name)?.scrollIntoView({ block: 'nearest' })
     },
     onClick(at) {
-      if (!picking) return
+      if (!picking) return false
       picking = false
       savePoint(at)
       render()
+      return true
     },
     onMove(next) {
       view = next
@@ -199,10 +242,12 @@ try {
     },
   })
   map.setPoint(point)
+  startLayers(map.overlays)
 } catch (err) {
   console.error(err)
   setStatus('This browser couldn’t start the map. The list still works.')
   $('set-point').disabled = true
+  $('layers').hidden = true
 }
 render()
 if (selected) cardFor(selected)?.scrollIntoView({ block: 'nearest' })

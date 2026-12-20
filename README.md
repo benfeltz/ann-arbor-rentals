@@ -19,7 +19,14 @@ Every push to `main` is tested and deployed.
   - `robots`: whether the site's robots.txt lets general crawlers read the floor plan page. `none` means the site has no robots.txt; `unreadable` means it refused; `unchecked` means it wasn't requested or there is no confirmed site.
   - `rents_in_html`: whether rents can be read from the page without running its scripts.
   - `checked`: the date the entry was last verified. Update it whenever you recheck.
+- `data/places.json`: each building's neighborhood, nearest bus stop, park and stores. Generated; don't edit.
+- `data/shops.geojson`: chain stores from OpenStreetMap (© OpenStreetMap contributors, ODbL). `npm run shops` refreshes it.
+- `public/layers/`: the map's switchable layers, generated from `layers/`. `src/layers.js` lists them.
 - `layers/`: raw city, county, Census and transit downloads. Only `SOURCES.md` is in the repo; it says where to get them.
+
+After adding a listing, or changing the stores or anything in `layers/`, run `npm run layers`. It needs the raw downloads and the `unzip` command.
+
+TheRide requires its feed to be updated within three business days of a new release. Replace `layers/transit/theride_google_transit.zip` and run `npm run layers`.
 
 ## Refreshing listings
 

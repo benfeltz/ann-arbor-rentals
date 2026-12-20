@@ -7,12 +7,15 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "layers": "node scripts/build-layers.js",
+    "shops": "node scripts/fetch-shops.js"
   },
   "dependencies": {
     "maplibre-gl": "^6.23.0"
   },
   "devDependencies": {
+    "mapshaper": "^0.8.24",
     "vite": "^8.4.4",
     "vitest": "^5.1.2"
   }

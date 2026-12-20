@@ -1,0 +1,395 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "chain": "Aldi",
+    "name": "ALDI",
+    "address": "2340 Dexter Avenue"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.7788427,
+     42.2854296
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chain": "Aldi",
+    "name": "ALDI",
+    "address": "3299 Carpenter Road"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.6798806,
+     42.2425351
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chain": "Aldi",
+    "name": "Aldi",
+    "address": "1420 Huron Street"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.6190144,
+     42.2206953
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chain": "Busch’s",
+    "name": "Buschs Valu Land",
+    "address": "7080 Dexter Ann Arbor Road"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.869623,
+     42.3274933
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chain": "Busch’s",
+    "name": "Busch's",
+    "address": "565 East Michigan Avenue"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.7701572,
+     42.1732745
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chain": "Busch’s",
+    "name": "Busch's Fresh Food Market",
+    "address": "2240 South Main Street"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.7513641,
+     42.2537019
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chain": "Busch’s",
+    "name": "Busch's Fresh Food Market",
+    "address": "2020 Green Road"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.6912028,
+     42.3037513
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chain": "Costco",
+    "name": "Costco",
+    "address": "771 Airport Boulevard"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.7436599,
+     42.2300826
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chain": "Kroger",
+    "name": "Kroger",
+    "address": "400 South Maple Road"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.7821765,
+     42.2775688
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chain": "Kroger",
+    "name": "Kroger",
+    "address": "2641 Plymouth Road"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.7089245,
+     42.3045371
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chain": "Kroger",
+    "name": "Kroger",
+    "address": "3615 Washtenaw Avenue"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.6888162,
+     42.2582976
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chain": "Kroger",
+    "name": "Kroger",
+    "address": "3200 Carpenter Road"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.6822936,
+     42.2427372
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chain": "Kroger",
+    "name": "Kroger",
+    "address": "2010 Whittaker Road"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.6210756,
+     42.2120583
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chain": "Kroger",
+    "name": "Kroger",
+    "address": "1771 East Michigan Avenue"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.5752703,
+     42.2484664
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chain": "Meijer",
+    "name": "Meijer",
+    "address": "5645 Jackson Road"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.8417026,
+     42.2856888
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chain": "Meijer",
+    "name": "Meijer",
+    "address": "3145 Ann Arbor-Saline Road"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.7661085,
+     42.239395
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chain": "Meijer",
+    "name": "Meijer",
+    "address": "3825 Carpenter Road"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.6765079,
+     42.2336676
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chain": "Plum Market",
+    "name": "Plum Market",
+    "address": "375 North Maple Road"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.7815518,
+     42.2848595
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chain": "Plum Market",
+    "name": "Plum Market",
+    "address": "3601 Plymouth Road"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.6911343,
+     42.3060079
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chain": "Target",
+    "name": "Target",
+    "address": "2000 West Waters Road"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.7698947,
+     42.2437995
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chain": "Target",
+    "name": "Target",
+    "address": "231 South State Street"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.7406599,
+     42.2795033
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chain": "Target",
+    "name": "Target",
+    "address": "3749 Carpenter Road"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.6766878,
+     42.2357562
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chain": "Trader Joe’s",
+    "name": "Trader Joe's",
+    "address": "2398 East Stadium Boulevard"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.7129035,
+     42.2584412
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chain": "Walmart",
+    "name": "Walmart Supercenter",
+    "address": "7000 East Michigan Avenue"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.7349666,
+     42.1887623
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chain": "Whole Foods",
+    "name": "Whole Foods Market",
+    "address": "990 West Eisenhower Parkway"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.758371,
+     42.2483637
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chain": "Whole Foods",
+    "name": "Whole Foods Market",
+    "address": "3135 Washtenaw Avenue"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.6982279,
+     42.2580095
+    ]
+   }
+  }
+ ]
+}

@@ -3,12 +3,14 @@ import 'maplibre-gl/dist/maplibre-gl.css'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 import { el } from './dom.js'
 import { tierOf } from './listings.js'
+import { createOverlays } from './overlays.js'
 
 // MapLibre looks for its worker beside its own file, which bundling moves.
 setWorkerUrl(workerUrl)
 
 /**
  * Draws the map and its pins. `view` is {zoom, lat, lng}, or null to fit every listing.
+ * `onClick` returns true when it has used the click itself.
  * Throws when the browser can't run the map.
  */
 export function createMap({ listings, view, setStatus, onPick, onClick, onMove }) {
@@ -22,12 +24,24 @@ export function createMap({ listings, view, setStatus, onPick, onClick, onMove }
   })
   map.addControl(new NavigationControl({ showCompass: false }), 'top-right')
   map.addControl(new AttributionControl({ compact: true }))
-  map.once('load', () => setStatus(''))
+  const overlays = createOverlays(map)
+  let background = 'loading'
+  map.on('style.load', () => {
+    if (background === 'loading') {
+      background = 'ready'
+      setStatus('')
+    }
+    overlays.start()
+  })
   map.on('error', (e) => {
     console.error(e.error)
-    if (!map.isStyleLoaded()) setStatus('The background map couldn’t load. The pins and list still work.')
+    if (background !== 'loading') return
+    // Without a style nothing can be drawn, so fall back to a plain one for the data layers.
+    background = 'failed'
+    setStatus('The background map couldn’t load. The pins, layers and list still work.')
+    map.setStyle({ version: 8, sources: {}, layers: [{ id: 'plain', type: 'background', paint: { 'background-color': '#f2f0eb' } }] })
   })
-  map.on('click', (e) => onClick({ lat: e.lngLat.lat, lng: e.lngLat.lng }))
+  map.on('click', (e) => onClick({ lat: e.lngLat.lat, lng: e.lngLat.lng }) || overlays.describe(e))
   map.on('moveend', () => {
     const c = map.getCenter()
     onMove({ zoom: map.getZoom(), lat: c.lat, lng: c.lng })
@@ -48,6 +62,7 @@ export function createMap({ listings, view, setStatus, onPick, onClick, onMove }
 
   let pointMarker = null
   return {
+    overlays,
     show(visible, selected) {
       const names = new Set(visible.map((l) => l.name))
       for (const { listing, pin } of pins) {

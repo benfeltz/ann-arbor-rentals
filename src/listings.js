@@ -101,7 +101,7 @@ export function findListingProblems(listings) {
     }
     if (!['base', 'total'].includes(l.rent_basis)) bad('bad rent_basis')
     if (!['yes', 'no', 'some', 'unknown'].includes(l.laundry)) bad('bad laundry')
-    if (typeof l.garage !== 'boolean' || typeof l.bus_stop_mi !== 'number') bad('bad garage or bus_stop_mi')
+    if (typeof l.garage !== 'boolean') bad('bad garage')
     if (!/^https:\/\/\S+$/.test(l.price_url)) bad('bad price_url')
     if (!/^\d{4}-\d{2}-\d{2}$/.test(l.price_date) || Number.isNaN(Date.parse(l.price_date))) bad('bad price_date')
     if (!(l.lat > 42.15 && l.lat < 42.4 && l.lng > -83.95 && l.lng < -83.55)) bad('pin is outside the Ann Arbor area')
