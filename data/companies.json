@@ -192,7 +192,7 @@
     "robots": "allowed",
     "rents_in_html": "no",
     "checked": "2026-12-20",
-    "notes": "robots.txt holds only a sitemap line, no restrictions. Offer shown: 1 month free on lofts until 2026-12-31.",
+    "notes": "robots.txt holds only a sitemap line, no restrictions. Offer shown: 1 month free on lofts until 2026-12-31. Floor plan page showed no 2-bedroom rents in a browser on 2026-12-20.",
     "manager_confirmed": false
   },
   {
@@ -206,7 +206,7 @@
     "robots": "allowed",
     "rents_in_html": "no",
     "checked": "2026-12-20",
-    "notes": "Site also has an /availability page, not checked. Manager site address comes from job postings and was not opened.",
+    "notes": "Site also has an /availability page, not checked. Manager site address comes from job postings and was not opened. Floor plan page shows no rents, even in a browser.",
     "manager_confirmed": false
   },
   {

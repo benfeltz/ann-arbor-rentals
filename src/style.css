@@ -18,11 +18,64 @@ nav { display: flex; gap: 20px; }
 nav a { display: flex; align-items: center; min-height: 44px; text-decoration: none; border-bottom: 2px solid transparent; }
 nav a[aria-current] { color: var(--ink); border-color: var(--acc); }
 
+.tier-1 { --tier: #0f8a5f; }
+.tier-2 { --tier: #1d2bd8; }
+.tier-3 { --tier: #b4237a; }
+.dot { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--tier); border: 1px solid #fff; }
+
+/* Map page: list beside the map, or below it on a phone. */
 .map-page { height: 100dvh; display: flex; flex-direction: column; }
-.map-page main { flex: 1; min-height: 0; position: relative; }
+.map-page main { flex: 1; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / 420px minmax(0, 1fr); }
+#map-box { position: relative; order: 1; }
 #map { position: absolute; inset: 0; }
-#map-status { position: absolute; top: 12px; left: 12px; margin: 0; padding: 8px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
+#map-status, #legend { position: absolute; left: 12px; margin: 0; padding: 8px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; font-size: 14px; }
+#map-status { top: 12px; }
 #map-status:empty { display: none; }
+#legend { bottom: 12px; list-style: none; }
+#legend li { display: flex; align-items: center; gap: 8px; }
+.pin { width: 20px; height: 20px; padding: 0; border: 2px solid #fff; border-radius: 50%; background: var(--tier); box-shadow: 0 1px 3px #0006; cursor: pointer; }
+.pin[hidden] { display: none; }
+.pin:hover { z-index: 1; }
+.pin[aria-pressed=true] { z-index: 2; width: 28px; height: 28px; border-color: #14110f; }
+.my-point { padding: 2px 8px; border-radius: 4px; background: #14110f; color: #fff; font-size: 13px; font-weight: 600; }
+
+#panel { overflow-y: auto; padding: 12px 16px 24px; border-right: 1px solid var(--line); }
+#panel p { margin: 4px 0 0; }
+#filters label { font-size: 14px; color: var(--mute); }
+#filters select, #filters button { min-height: 44px; padding: 8px 10px; font: inherit; font-size: 15px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
+#filters button { cursor: pointer; }
+#filters button:disabled { color: var(--mute); cursor: default; }
+#filters select { display: block; max-width: 100%; }
+#filters input { accent-color: var(--acc); }
+#filters input[type=range] { display: block; width: 100%; min-height: 44px; }
+#filters fieldset { margin: 0 0 8px; padding: 0; border: 0; }
+#filters legend { padding: 0; font-size: 14px; color: var(--mute); }
+#tiers label, .checks label { display: flex; align-items: center; gap: 8px; min-height: 36px; color: var(--ink); font-size: 15px; }
+.row { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; }
+.row #count { flex: 1; align-self: center; }
+#more summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 600; }
+#more summary::before { content: '+'; width: 1.2em; }
+#more[open] summary::before { content: '−'; }
+
+#listings { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 12px; }
+.card { padding: 12px 14px; border: 1px solid var(--line); border-left: 5px solid var(--tier); border-radius: 8px; }
+.card:has(.name[aria-pressed=true]) { border-color: var(--acc); border-left-color: var(--tier); box-shadow: 0 0 0 1px var(--acc); }
+.card h2 { margin: 0; font-size: 18px; }
+.name { min-height: 32px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.name:hover { text-decoration: underline; }
+.rent { font-size: 20px; font-weight: 600; }
+.warn { font-size: 14px; color: light-dark(#a1430b, #ffb27a); }
+.card dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; margin: 8px 0; font-size: 14px; }
+.card dt { color: var(--mute); }
+.card dd { margin: 0; }
+.card .links { font-size: 14px; }
+.empty { padding: 20px; border: 1px dashed var(--line); border-radius: 8px; color: var(--mute); }
+@media (max-width: 800px) {
+  .map-page main { grid-template: 42dvh minmax(0, 1fr) / minmax(0, 1fr); }
+  #map-box { order: 0; }
+  #panel { border: 0; border-top: 1px solid var(--line); }
+  #legend { left: 8px; bottom: 44px; padding: 4px 8px; font-size: 12px; }
+}
 
 .page { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
 .page label { display: block; color: var(--mute); font-size: 14px; }

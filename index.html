@@ -14,9 +14,54 @@
   <nav><a href="./index.html" aria-current="page">Map</a><a href="./companies.html">Housing companies</a></nav>
 </header>
 <main>
-  <div id="map" role="region" aria-label="Map of Ann Arbor"></div>
-  <p id="map-status" role="status">Loading the map…</p>
+  <section id="map-box" aria-label="Map">
+    <div id="map" role="region" aria-label="Map of Ann Arbor rentals"></div>
+    <p id="map-status" role="status">Loading the map…</p>
+    <ul id="legend" aria-label="Pin colors"></ul>
+  </section>
+  <section id="panel" aria-label="Apartments">
+    <form id="filters">
+      <div class="row">
+        <label>Sort by
+          <select name="sort">
+            <option value="rent">Rent, low to high</option>
+            <option value="rent_high">Rent, high to low</option>
+            <option value="size">Largest first</option>
+            <option value="bus">Closest to a bus stop</option>
+            <option value="distance">Closest to my point</option>
+          </select>
+        </label>
+        <button type="button" id="set-point">Set my point</button>
+        <button type="button" id="clear-point" hidden>Remove my point</button>
+      </div>
+      <p id="point-help" class="meta" role="status"></p>
+      <details id="more">
+        <summary>Filters</summary>
+        <fieldset id="tiers"><legend>Starting rent</legend></fieldset>
+        <label>Up to <output id="max-text"></output>
+          <input type="range" name="max" min="1500" max="3000" step="50">
+        </label>
+        <div class="row">
+          <label>Area <select name="area"><option value="">Any</option></select></label>
+          <label>Baths
+            <select name="baths"><option value="0">Any</option><option value="1.5">1.5 or more</option><option value="2">2 or more</option></select>
+          </label>
+          <label>Size
+            <select name="sqft"><option value="0">Any</option><option value="900">900+ sq ft</option><option value="1000">1,000+ sq ft</option><option value="1100">1,100+ sq ft</option><option value="1200">1,200+ sq ft</option></select>
+          </label>
+        </div>
+        <div class="checks">
+          <label><input type="checkbox" name="laundry"> Washer and dryer in unit</label>
+          <label><input type="checkbox" name="garage"> Garage available</label>
+          <label><input type="checkbox" name="bus"> Bus stop within ¼ mile</label>
+        </div>
+      </details>
+      <div class="row"><p id="count" role="status"></p><button type="button" id="reset" hidden>Clear filters</button></div>
+    </form>
+    <ul id="listings"></ul>
+    <p class="meta">All are 2-bedrooms. Rents change quickly, so confirm with the building. Distances are straight lines. Transit scheduling, geographic, and real-time data provided by permission of AAATA/TheRide.</p>
+  </section>
 </main>
-<script type="module" src="/src/map.js"></script>
+<script type="module" src="/src/main.js"></script>
 </body>
 </html>

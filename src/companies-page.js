@@ -1,23 +1,10 @@
 import companies from '../data/companies.json'
 import { searchCompanies } from './companies.js'
+import { el, link } from './dom.js'
 
 const list = document.getElementById('companies')
 const count = document.getElementById('count')
 const search = document.getElementById('search')
-
-function el(tag, className, ...children) {
-  const node = document.createElement(tag)
-  if (className) node.className = className
-  node.append(...children)
-  return node
-}
-
-function link(href, text) {
-  const a = el('a', '', text)
-  a.href = href
-  a.rel = 'noopener'
-  return a
-}
 
 function item(c) {
   const links = el('div', 'links')

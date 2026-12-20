@@ -1,28 +1,69 @@
-import { AttributionControl, Map, NavigationControl, setWorkerUrl } from 'maplibre-gl'
+import { AttributionControl, LngLatBounds, Map, Marker, NavigationControl, setWorkerUrl } from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
+import { el } from './dom.js'
+import { tierOf } from './listings.js'
 
 // MapLibre looks for its worker beside its own file, which bundling moves.
 setWorkerUrl(workerUrl)
 
-const status = document.getElementById('map-status')
-
-try {
+/**
+ * Draws the map and its pins. `view` is {zoom, lat, lng}, or null to fit every listing.
+ * Throws when the browser can't run the map.
+ */
+export function createMap({ listings, view, setStatus, onPick, onClick, onMove }) {
+  const bounds = new LngLatBounds()
+  listings.forEach((l) => bounds.extend([l.lng, l.lat]))
   const map = new Map({
     container: 'map',
     style: 'https://tiles.openfreemap.org/styles/positron',
-    center: [-83.7485, 42.2785],
-    zoom: 11.5,
+    ...(view ? { center: [view.lng, view.lat], zoom: view.zoom } : { bounds, fitBoundsOptions: { padding: 40 } }),
     attributionControl: false,
   })
   map.addControl(new NavigationControl({ showCompass: false }), 'top-right')
-  map.addControl(new AttributionControl({ compact: false }))
-  map.once('load', () => { status.textContent = '' })
+  map.addControl(new AttributionControl({ compact: true }))
+  map.once('load', () => setStatus(''))
   map.on('error', (e) => {
     console.error(e.error)
-    if (!map.isStyleLoaded()) status.textContent = 'The background map couldn’t load. Try again later.'
+    if (!map.isStyleLoaded()) setStatus('The background map couldn’t load. The pins and list still work.')
   })
-} catch (err) {
-  console.error(err)
-  status.textContent = 'This browser couldn’t start the map.'
+  map.on('click', (e) => onClick({ lat: e.lngLat.lat, lng: e.lngLat.lng }))
+  map.on('moveend', () => {
+    const c = map.getCenter()
+    onMove({ zoom: map.getZoom(), lat: c.lat, lng: c.lng })
+  })
+
+  const pins = listings.map((l) => {
+    const pin = el('button', `pin tier-${tierOf(l)}`)
+    pin.type = 'button'
+    pin.title = l.name
+    pin.setAttribute('aria-label', l.name)
+    pin.addEventListener('click', (e) => {
+      e.stopPropagation()
+      onPick(l.name)
+    })
+    new Marker({ element: pin }).setLngLat([l.lng, l.lat]).addTo(map)
+    return { listing: l, pin }
+  })
+
+  let pointMarker = null
+  return {
+    show(visible, selected) {
+      const names = new Set(visible.map((l) => l.name))
+      for (const { listing, pin } of pins) {
+        pin.hidden = !names.has(listing.name)
+        pin.setAttribute('aria-pressed', String(listing.name === selected))
+      }
+    },
+    reveal(listing) {
+      if (!map.getBounds().contains([listing.lng, listing.lat])) map.panTo([listing.lng, listing.lat])
+    },
+    setPoint(point) {
+      pointMarker?.remove()
+      pointMarker = point && new Marker({ element: el('div', 'my-point', 'My point') }).setLngLat([point.lng, point.lat]).addTo(map)
+    },
+    setPicking(on) {
+      map.getCanvas().style.cursor = on ? 'crosshair' : ''
+    },
+  }
 }

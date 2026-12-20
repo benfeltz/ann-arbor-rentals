@@ -11,7 +11,9 @@ Every push to `main` is tested and deployed.
 
 ## Data
 
-- `data/listings.*`: apartment buildings. Rents go stale quickly; confirm with the building.
+- `data/listings.geojson`: the buildings on the map. Edit it directly; `npm test` checks it.
+  - `price_source`, `price_url`, `price_date`: where the rent came from and how old it is. Use the date of the copy when a site serves an old one.
+  - The page flags rents over 30 days old and hides them after 60.
 - `data/companies.json`: housing companies' sites, shown on the second page and used to refresh listings.
   - `manager_confirmed`: whether the manager comes from a company's own site rather than a listing site.
   - `robots`: whether the site's robots.txt lets general crawlers read the floor plan page. `none` means the site has no robots.txt; `unreadable` means it refused; `unchecked` means it wasn't requested or there is no confirmed site.
@@ -21,4 +23,4 @@ Every push to `main` is tested and deployed.
 
 ## Refreshing listings
 
-Run by hand, using the companies' own sites first. Read only pages that robots.txt allows, don't work around blocks, and publish facts and a link, never photos or descriptions.
+Run by hand, from the companies' own sites only. Rents from Zillow and Apartments.com are leftovers from the first collection: replace them when a building's own site has a price, and don't refresh them from there. Read only pages that robots.txt allows, don't work around blocks, and publish facts and a link, never photos or descriptions.
