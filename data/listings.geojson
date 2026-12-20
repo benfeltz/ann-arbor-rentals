@@ -1,0 +1,764 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.7066,
+     42.3182
+    ]
+   },
+   "properties": {
+    "name": "Villas at Northstar",
+    "address": "2820 Windwood Dr, Ann Arbor, MI",
+    "tier": "1 ($1,500-$1,999)",
+    "rent_min": 1530,
+    "rent_max": 1885,
+    "rent_basis": "total",
+    "area": "North side",
+    "baths": "2",
+    "sqft": "943-1023",
+    "in_unit_laundry": "yes",
+    "parking": "Covered parking or carport",
+    "availability": "Now; one unit Mar 31, 2027",
+    "special": "Up to 2 months free base rent",
+    "notes": "",
+    "nearest_bus_stop_mi": 0.09,
+    "routes_within_quarter_mile": "22 23",
+    "source_site": "Zillow",
+    "source_url": "https://www.zillow.com/apartments/ann-arbor-mi/villas-at-northstar/5XrtmJ/",
+    "date_read": "2026-12-20 (site served a copy from Dec 7)",
+    "other_sources": "RentCafe https://www.rentcafe.com/apartments/mi/ann-arbor/villas-at-northstar-0/default.aspx",
+    "location_accuracy": "listing site coordinates"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.75528,
+     42.23524
+    ]
+   },
+   "properties": {
+    "name": "Valley Ranch",
+    "address": "1315 Oak Valley Dr, Ann Arbor, MI",
+    "tier": "1 ($1,500-$1,999)",
+    "rent_min": 1805,
+    "rent_max": 1985,
+    "rent_basis": "total",
+    "area": "South, near Briarwood",
+    "baths": "1-2",
+    "sqft": "1150-1194",
+    "in_unit_laundry": "yes",
+    "parking": "Not listed",
+    "availability": "Now",
+    "special": "1 month free if you move in by Jan 9",
+    "notes": "Quiet pocket; you need a car here.",
+    "nearest_bus_stop_mi": 0.47,
+    "routes_within_quarter_mile": "",
+    "source_site": "Apartments.com",
+    "source_url": "https://www.apartments.com/valley-ranch-ann-arbor-mi/dxs2wgj/",
+    "date_read": "2026-12-20",
+    "other_sources": "",
+    "location_accuracy": "listing site coordinates"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.83945,
+     42.28291
+    ]
+   },
+   "properties": {
+    "name": "Cambridge Club",
+    "address": "5501 Cambridge Club Cir, Ann Arbor, MI",
+    "tier": "1 ($1,500-$1,999)",
+    "rent_min": 1779,
+    "rent_max": 1903,
+    "rent_basis": "total",
+    "area": "West side",
+    "baths": "1-2",
+    "sqft": "880-1035",
+    "in_unit_laundry": "yes",
+    "parking": "Covered parking or carport, no charge",
+    "availability": "Now; one unit Jan 4",
+    "special": "",
+    "notes": "",
+    "nearest_bus_stop_mi": 0.32,
+    "routes_within_quarter_mile": "",
+    "source_site": "Apartments.com",
+    "source_url": "https://www.apartments.com/cambridge-club-ann-arbor-mi/39yyvve",
+    "date_read": "2026-12-20",
+    "other_sources": "Zumper https://www.zumper.com/apartment-buildings/p53/cambridge-club-ann-arbor-mi",
+    "location_accuracy": "listing site coordinates"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.7286,
+     42.299
+    ]
+   },
+   "properties": {
+    "name": "Traver Crossing",
+    "address": "1984 Traver Rd, Ann Arbor, MI",
+    "tier": "1 ($1,500-$1,999)",
+    "rent_min": 1749,
+    "rent_max": 1749,
+    "rent_basis": "base",
+    "area": "North side",
+    "baths": "1",
+    "sqft": "1000",
+    "in_unit_laundry": "not listed",
+    "parking": "Free open parking",
+    "availability": "Jan 15",
+    "special": "",
+    "notes": "",
+    "nearest_bus_stop_mi": 0.21,
+    "routes_within_quarter_mile": "23 65",
+    "source_site": "Zillow",
+    "source_url": "https://www.zillow.com/apartments/ann-arbor-mi/traver-crossing/5Y2kR4/",
+    "date_read": "2026-12-20",
+    "other_sources": "",
+    "location_accuracy": "listing site coordinates"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.6832,
+     42.2934
+    ]
+   },
+   "properties": {
+    "name": "Traver Courts",
+    "address": "1505 Natalie Ln, Ann Arbor, MI",
+    "tier": "1 ($1,500-$1,999)",
+    "rent_min": 1649,
+    "rent_max": 1899,
+    "rent_basis": "base",
+    "area": "Northeast",
+    "baths": "1.5",
+    "sqft": "1000",
+    "in_unit_laundry": "some units",
+    "parking": "Not listed",
+    "availability": "Now; one unit Feb 19",
+    "special": "",
+    "notes": "The listing mentions stackable washers and dryers but not which units have them.",
+    "nearest_bus_stop_mi": 0.36,
+    "routes_within_quarter_mile": "",
+    "source_site": "Zillow",
+    "source_url": "https://www.zillow.com/apartments/ann-arbor-mi/traver-courts/5XnpJ7/",
+    "date_read": "2026-12-20",
+    "other_sources": "",
+    "location_accuracy": "listing site coordinates"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.7889,
+     42.2695
+    ]
+   },
+   "properties": {
+    "name": "Arbor Club",
+    "address": "1100 Rabbit Run Cir, Ann Arbor, MI",
+    "tier": "1 ($1,500-$1,999)",
+    "rent_min": 1699,
+    "rent_max": 1699,
+    "rent_basis": "base",
+    "area": "West side",
+    "baths": "2",
+    "sqft": "957",
+    "in_unit_laundry": "yes",
+    "parking": "None listed",
+    "availability": "Dec 28",
+    "special": "",
+    "notes": "",
+    "nearest_bus_stop_mi": 0.08,
+    "routes_within_quarter_mile": "26",
+    "source_site": "Zillow",
+    "source_url": "https://www.zillow.com/apartments/ann-arbor-mi/arbor-club-apartments-ann-arbor-mi/5XqYkY/",
+    "date_read": "2026-12-20",
+    "other_sources": "",
+    "location_accuracy": "listing site coordinates"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.7951,
+     42.2896
+    ]
+   },
+   "properties": {
+    "name": "Arbor Landings",
+    "address": "545 Landings Blvd, Ann Arbor, MI",
+    "tier": "1 ($1,500-$1,999)",
+    "rent_min": 1689,
+    "rent_max": 1867,
+    "rent_basis": "base",
+    "area": "West side",
+    "baths": "2",
+    "sqft": "1120-1180",
+    "in_unit_laundry": "yes",
+    "parking": "Covered assigned parking",
+    "availability": "Now to Jan 22",
+    "special": "",
+    "notes": "",
+    "nearest_bus_stop_mi": 0.05,
+    "routes_within_quarter_mile": "31",
+    "source_site": "Zillow",
+    "source_url": "https://www.zillow.com/apartments/ann-arbor-mi/arbor-landings/5Xrkk4/",
+    "date_read": "2026-12-20 (site served a copy from Dec 3)",
+    "other_sources": "",
+    "location_accuracy": "listing site coordinates"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.725,
+     42.2517
+    ]
+   },
+   "properties": {
+    "name": "Ivanhoe Apartments",
+    "address": "1533 Pine Valley Blvd, Ann Arbor, MI",
+    "tier": "1 ($1,500-$1,999)",
+    "rent_min": 1575,
+    "rent_max": 1650,
+    "rent_basis": "base",
+    "area": "Southeast",
+    "baths": "1-1.5",
+    "sqft": "928-964",
+    "in_unit_laundry": "not listed",
+    "parking": "Carport",
+    "availability": "Now",
+    "special": "1 month free with an 18-month lease, ends Dec 30",
+    "notes": "",
+    "nearest_bus_stop_mi": 0.09,
+    "routes_within_quarter_mile": "5",
+    "source_site": "Zillow",
+    "source_url": "https://www.zillow.com/apartments/ann-arbor-mi/ivanhoe-apartments/ChGD6c/",
+    "date_read": "2026-12-20",
+    "other_sources": "",
+    "location_accuracy": "listing site coordinates"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.7804,
+     42.2622
+    ]
+   },
+   "properties": {
+    "name": "Surrey Park",
+    "address": "2501 Keystone Ln, Ann Arbor, MI",
+    "tier": "1 ($1,500-$1,999)",
+    "rent_min": 1560,
+    "rent_max": 1665,
+    "rent_basis": "base",
+    "area": "West side",
+    "baths": "1-2",
+    "sqft": "821",
+    "in_unit_laundry": "yes",
+    "parking": "None listed",
+    "availability": "Now to Jan 7",
+    "special": "",
+    "notes": "The listing mentions limited spring and summer availability.",
+    "nearest_bus_stop_mi": 0.03,
+    "routes_within_quarter_mile": "27 28 32",
+    "source_site": "Zillow",
+    "source_url": "https://www.zillow.com/apartments/ann-arbor-mi/surrey-park-apartments/5Xt3pZ/",
+    "date_read": "2026-12-20 (site served a copy from Dec 4)",
+    "other_sources": "",
+    "location_accuracy": "listing site coordinates"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.7472,
+     42.2488
+    ]
+   },
+   "properties": {
+    "name": "ReNew Ann Arbor",
+    "address": "275 Harbor Way, Ann Arbor, MI",
+    "tier": "1 ($1,500-$1,999)",
+    "rent_min": 1874,
+    "rent_max": 1904,
+    "rent_basis": "base",
+    "area": "South, off S Main St",
+    "baths": "1-2",
+    "sqft": "987-1005",
+    "in_unit_laundry": "yes",
+    "parking": "Parking garage, gated reserved parking",
+    "availability": "Now to Jan 12",
+    "special": "2 months free, ends Jan 31",
+    "notes": "",
+    "nearest_bus_stop_mi": 0.12,
+    "routes_within_quarter_mile": "25 67",
+    "source_site": "Zillow",
+    "source_url": "https://www.zillow.com/apartments/ann-arbor-mi/renew-ann-arbor/5Xr4Yr/",
+    "date_read": "2026-12-20 (site served a copy from Dec 1)",
+    "other_sources": "",
+    "location_accuracy": "listing site coordinates"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.74709,
+     42.25064
+    ]
+   },
+   "properties": {
+    "name": "The Villas at Main Street",
+    "address": "101 Lake Village Dr, Ann Arbor, MI",
+    "tier": "2 ($2,000-$2,499)",
+    "rent_min": 2094,
+    "rent_max": 2364,
+    "rent_basis": "total",
+    "area": "South, off S Main St",
+    "baths": "2",
+    "sqft": "1150-1300",
+    "in_unit_laundry": "yes",
+    "parking": "Off-street and carport",
+    "availability": "Now",
+    "special": "1 month free base rent",
+    "notes": "",
+    "nearest_bus_stop_mi": 0.12,
+    "routes_within_quarter_mile": "25",
+    "source_site": "Apartments.com",
+    "source_url": "https://www.apartments.com/the-villas-at-main-street-ann-arbor-mi/xqssnhp/",
+    "date_read": "2026-12-20 (page showed no date)",
+    "other_sources": "",
+    "location_accuracy": "listing site coordinates"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.72566,
+     42.29706
+    ]
+   },
+   "properties": {
+    "name": "The Highlands",
+    "address": "1681-1699 Broadway St, Ann Arbor, MI",
+    "tier": "2 ($2,000-$2,499)",
+    "rent_min": 2080,
+    "rent_max": 2080,
+    "rent_basis": "total",
+    "area": "North side",
+    "baths": "1",
+    "sqft": "1050",
+    "in_unit_laundry": "no",
+    "parking": "$150 a year per car",
+    "availability": "Now",
+    "special": "",
+    "notes": "Shared laundry room. Aimed at university students and staff, though others may apply.",
+    "nearest_bus_stop_mi": 0.18,
+    "routes_within_quarter_mile": "23 65",
+    "source_site": "Apartments.com",
+    "source_url": "https://www.apartments.com/the-highlands-apartments-ann-arbor-mi/v4fxsvf/",
+    "date_read": "2026-12-20",
+    "other_sources": "",
+    "location_accuracy": "listing site coordinates"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.7209,
+     42.2502
+    ]
+   },
+   "properties": {
+    "name": "Ponds at Georgetown",
+    "address": "2511 Packard St, Ann Arbor, MI",
+    "tier": "2 ($2,000-$2,499)",
+    "rent_min": 2228,
+    "rent_max": 2343,
+    "rent_basis": "total",
+    "area": "Southeast",
+    "baths": "2",
+    "sqft": "1050",
+    "in_unit_laundry": "yes",
+    "parking": "Surface lot, $15 a month",
+    "availability": "Now",
+    "special": "",
+    "notes": "Near Pattengill, Tappan and Pioneer schools, per the listing.",
+    "nearest_bus_stop_mi": 0.1,
+    "routes_within_quarter_mile": "5",
+    "source_site": "Apartments.com",
+    "source_url": "https://www.apartments.com/ponds-at-georgetown-apartments-ann-arbor-mi/7h32z3z/",
+    "date_read": "2026-12-20",
+    "other_sources": "",
+    "location_accuracy": "listing site coordinates"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.7718,
+     42.2395
+    ]
+   },
+   "properties": {
+    "name": "Uptown Ann Arbor",
+    "address": "3300 Ann Arbor Saline Rd, Ann Arbor, MI",
+    "tier": "2 ($2,000-$2,499)",
+    "rent_min": 2136,
+    "rent_max": 2191,
+    "rent_basis": "base",
+    "area": "Southwest",
+    "baths": "2",
+    "sqft": "1025",
+    "in_unit_laundry": "yes",
+    "parking": "Carport and garages",
+    "availability": "Now to Apr 8, 2027",
+    "special": "",
+    "notes": "Larger 2-bedroom lofts run $3,619 and up.",
+    "nearest_bus_stop_mi": 0.11,
+    "routes_within_quarter_mile": "25 27",
+    "source_site": "Zillow",
+    "source_url": "https://www.zillow.com/apartments/ann-arbor-mi/uptown-ann-arbor/Cjwyrb/",
+    "date_read": "2026-12-20",
+    "other_sources": "",
+    "location_accuracy": "listing site coordinates"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.7559,
+     42.2414
+    ]
+   },
+   "properties": {
+    "name": "The Emerson",
+    "address": "3000 Signature Blvd, Ann Arbor, MI",
+    "tier": "2 ($2,000-$2,499)",
+    "rent_min": 2149,
+    "rent_max": 2189,
+    "rent_basis": "base",
+    "area": "South, near Briarwood",
+    "baths": "2",
+    "sqft": "1050-1100",
+    "in_unit_laundry": "yes",
+    "parking": "Garage parking",
+    "availability": "Jan to Mar",
+    "special": "",
+    "notes": "",
+    "nearest_bus_stop_mi": 0.22,
+    "routes_within_quarter_mile": "25 67",
+    "source_site": "Zillow",
+    "source_url": "https://www.zillow.com/apartments/ann-arbor-mi/the-emerson-apartments/5Xrjjz/",
+    "date_read": "2026-12-20 (site served a copy from Nov 25)",
+    "other_sources": "",
+    "location_accuracy": "listing site coordinates"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.87517,
+     42.28969
+    ]
+   },
+   "properties": {
+    "name": "Woodview Commons",
+    "address": "305 Timberland Dr, Ann Arbor, MI",
+    "tier": "2 ($2,000-$2,499)",
+    "rent_min": 2380,
+    "rent_max": 2380,
+    "rent_basis": "base",
+    "area": "Far west, Scio Township",
+    "baths": "1",
+    "sqft": "1025",
+    "in_unit_laundry": "yes",
+    "parking": "Covered parking, attached 2-car garages",
+    "availability": "Now",
+    "special": "",
+    "notes": "Pool, fitness center, pickleball. Leases of 12 to 18 months.",
+    "nearest_bus_stop_mi": 1.65,
+    "routes_within_quarter_mile": "",
+    "source_site": "Zillow",
+    "source_url": "https://www.zillow.com/b/building/42.28969,-83.87517_ll/",
+    "date_read": "2026-12-20",
+    "other_sources": "",
+    "location_accuracy": "listing site coordinates"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.6726,
+     42.2767
+    ]
+   },
+   "properties": {
+    "name": "The Haven of Ann Arbor",
+    "address": "459 Village Green Blvd, Ann Arbor, MI",
+    "tier": "2 ($2,000-$2,499)",
+    "rent_min": 2163,
+    "rent_max": 2852,
+    "rent_basis": "base",
+    "area": "East, Ann Arbor Township",
+    "baths": "1-2",
+    "sqft": "1000-1075",
+    "in_unit_laundry": "yes",
+    "parking": "Not listed",
+    "availability": "Now to Jan 8",
+    "special": "1 month free",
+    "notes": "",
+    "nearest_bus_stop_mi": 0.16,
+    "routes_within_quarter_mile": "3",
+    "source_site": "Zillow",
+    "source_url": "https://www.zillow.com/apartments/ann-arbor-township-mi/the-haven-of-ann-arbor/5Xt3mQ/",
+    "date_read": "2026-12-20 (site served a copy from Oct 24)",
+    "other_sources": "",
+    "location_accuracy": "listing site coordinates"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.7801,
+     42.265
+    ]
+   },
+   "properties": {
+    "name": "Avant Apartments",
+    "address": "2501 Avant Ave, Ann Arbor, MI",
+    "tier": "2 ($2,000-$2,499)",
+    "rent_min": 2475,
+    "rent_max": 3200,
+    "rent_basis": "base",
+    "area": "West side",
+    "baths": "2-2.5",
+    "sqft": "940-1472",
+    "in_unit_laundry": "yes",
+    "parking": "Garage included with each home",
+    "availability": "Now to Feb 14",
+    "special": "Up to 2 months free on select plans",
+    "notes": "Built in 2025. Larger 2.5-bath plans run $2,975 to $3,200.",
+    "nearest_bus_stop_mi": 0.04,
+    "routes_within_quarter_mile": "27 28 32",
+    "source_site": "Zillow",
+    "source_url": "https://www.zillow.com/apartments/ann-arbor-mi/avant-apartments/CnhWKn/",
+    "date_read": "2026-12-20",
+    "other_sources": "",
+    "location_accuracy": "listing site coordinates"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.7707,
+     42.2502
+    ]
+   },
+   "properties": {
+    "name": "Centerra Pointe",
+    "address": "2555 Oak Valley Dr, Ann Arbor, MI",
+    "tier": "3 ($2,500-$3,000)",
+    "rent_min": 2590,
+    "rent_max": 2690,
+    "rent_basis": "base",
+    "area": "Southwest",
+    "baths": "2",
+    "sqft": "1405-1480",
+    "in_unit_laundry": "yes",
+    "parking": "Private attached garage",
+    "availability": "Now",
+    "special": "",
+    "notes": "Dogs only, 35 lb limit.",
+    "nearest_bus_stop_mi": 0.06,
+    "routes_within_quarter_mile": "27",
+    "source_site": "Zillow",
+    "source_url": "https://www.zillow.com/apartments/ann-arbor-mi/centerra-pointe/5gzCYB/",
+    "date_read": "2026-12-20 (site served a copy from Oct 26)",
+    "other_sources": "",
+    "location_accuracy": "listing site coordinates"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.7365,
+     42.2902
+    ]
+   },
+   "properties": {
+    "name": "Beekman on Broadway",
+    "address": "1200 Broadway St, Ann Arbor, MI",
+    "tier": "3 ($2,500-$3,000)",
+    "rent_min": 2710,
+    "rent_max": 2750,
+    "rent_basis": "base",
+    "area": "North side",
+    "baths": "1",
+    "sqft": "807-877",
+    "in_unit_laundry": "yes",
+    "parking": "Covered parking or garage",
+    "availability": "Now",
+    "special": "Up to 1 month free",
+    "notes": "",
+    "nearest_bus_stop_mi": 0.08,
+    "routes_within_quarter_mile": "22 23 63 65",
+    "source_site": "Zillow",
+    "source_url": "https://www.zillow.com/apartments/ann-arbor-mi/beekman-on-broadway/Cp2HX7/",
+    "date_read": "2026-12-20 (site served a copy from Nov 27)",
+    "other_sources": "",
+    "location_accuracy": "listing site coordinates"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.6945,
+     42.3054
+    ]
+   },
+   "properties": {
+    "name": "Plymouth Green",
+    "address": "3425 Plymouth Rd, Ann Arbor, MI",
+    "tier": "3 ($2,500-$3,000)",
+    "rent_min": 2795,
+    "rent_max": 3485,
+    "rent_basis": "base",
+    "area": "Northeast",
+    "baths": "2-2.5",
+    "sqft": "1379-1459",
+    "in_unit_laundry": "yes",
+    "parking": "Detached garages for some units; ask about the parking fee",
+    "availability": "Now",
+    "special": "",
+    "notes": "Apartments.com lists a parking fee of $250 to $500 a month, which looks like an error worth asking about.",
+    "nearest_bus_stop_mi": 0.07,
+    "routes_within_quarter_mile": "23 65",
+    "source_site": "Apartments.com",
+    "source_url": "https://www.apartments.com/plymouth-green-ann-arbor-mi/vn2d8ze",
+    "date_read": "2026-12-20",
+    "other_sources": "Zillow https://www.zillow.com/apartments/ann-arbor-mi/plymouth-green-district/Ck539y",
+    "location_accuracy": "listing site coordinates"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.7507,
+     42.2803
+    ]
+   },
+   "properties": {
+    "name": "Ann Arbor City Club",
+    "address": "201 S 1st St, Ann Arbor, MI",
+    "tier": "3 ($2,500-$3,000)",
+    "rent_min": 2900,
+    "rent_max": 2900,
+    "rent_basis": "base",
+    "area": "Downtown",
+    "baths": "",
+    "sqft": "",
+    "in_unit_laundry": "yes",
+    "parking": "Secure garage parking",
+    "availability": "Not shown",
+    "special": "Up to 2 months free",
+    "notes": "Only a starting price for 2 bedrooms was shown, no units.",
+    "nearest_bus_stop_mi": 0.1,
+    "routes_within_quarter_mile": "4 5 6 22 23 25 26 27 28 30 31 32 33 34 61 104",
+    "source_site": "Zillow",
+    "source_url": "https://www.zillow.com/apartments/ann-arbor-mi/ann-arbor-city-club-apartments/CjqPgF/",
+    "date_read": "2026-12-20 (site served a copy from Dec 3)",
+    "other_sources": "",
+    "location_accuracy": "listing site coordinates"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -83.7434,
+     42.2423
+    ]
+   },
+   "properties": {
+    "name": "The Harlan",
+    "address": "920 Briarwood Cir, Ann Arbor, MI",
+    "tier": "3 ($2,500-$3,000)",
+    "rent_min": 2883,
+    "rent_max": 2883,
+    "rent_basis": "base",
+    "area": "South, near Briarwood",
+    "baths": "",
+    "sqft": "",
+    "in_unit_laundry": "yes",
+    "parking": "Not listed",
+    "availability": "Flexible move-in through Aug 2027",
+    "special": "Up to 8 weeks free if you move in by Feb 28",
+    "notes": "Only a starting price for 2 bedrooms was shown, no units.",
+    "nearest_bus_stop_mi": 0.04,
+    "routes_within_quarter_mile": "6 62 67",
+    "source_site": "Zillow",
+    "source_url": "https://www.zillow.com/apartments/ann-arbor-mi/the-harlan/CrMBj9/",
+    "date_read": "2026-12-20",
+    "other_sources": "",
+    "location_accuracy": "listing site coordinates"
+   }
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+# Raw GIS downloads (181 MB): see layers/SOURCES.md for where each came from
+/layers/*
+!/layers/SOURCES.md
+node_modules/
+dist/
+.DS_Store

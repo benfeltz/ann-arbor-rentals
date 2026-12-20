@@ -1,0 +1,35 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #0d0e18);
+  --ink: light-dark(#14110f, #ecebf3);
+  --mute: light-dark(#5b6170, #a3a7b8);
+  --line: light-dark(#dfe2e8, #2a2c3d);
+  --acc: light-dark(#1d2bd8, #8d97ff);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+a { color: var(--acc); }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; padding: 8px 16px; border-bottom: 1px solid var(--line); }
+h1 { font-size: 20px; margin: 0; }
+h2 { font-size: 28px; line-height: 1.2; margin: 0 0 8px; }
+h3 { font-size: 18px; margin: 0; }
+nav { display: flex; gap: 20px; }
+nav a { display: flex; align-items: center; min-height: 44px; text-decoration: none; border-bottom: 2px solid transparent; }
+nav a[aria-current] { color: var(--ink); border-color: var(--acc); }
+
+.map-page { height: 100dvh; display: flex; flex-direction: column; }
+.map-page main { flex: 1; min-height: 0; position: relative; }
+#map { position: absolute; inset: 0; }
+#map-status { position: absolute; top: 12px; left: 12px; margin: 0; padding: 8px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
+#map-status:empty { display: none; }
+
+.page { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
+.page label { display: block; color: var(--mute); font-size: 14px; }
+#search { width: 100%; max-width: 420px; min-height: 44px; padding: 8px 12px; font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
+#count, .meta { color: var(--mute); font-size: 14px; }
+#companies { list-style: none; margin: 0; padding: 0; }
+#companies li { padding: 16px 0; border-top: 1px solid var(--line); }
+#companies p { margin: 4px 0 0; }
+.links { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.links a { display: flex; align-items: center; min-height: 44px; }

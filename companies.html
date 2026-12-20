@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Housing companies · Ann Arbor rentals</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<header>
+  <h1>Ann Arbor rentals</h1>
+  <nav><a href="./index.html">Map</a><a href="./companies.html" aria-current="page">Housing companies</a></nav>
+</header>
+<main class="page">
+  <h2>Housing companies</h2>
+  <p>Go straight to the buildings' own sites for current rents and floor plans.</p>
+  <label for="search">Search by building or company</label>
+  <input id="search" type="search" autocomplete="off">
+  <p id="count" role="status"></p>
+  <ul id="companies"></ul>
+</main>
+<script type="module" src="/src/companies-page.js"></script>
+</body>
+</html>
