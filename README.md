@@ -39,7 +39,7 @@ TheRide requires its feed to be updated within three business days of a new rele
 ## Refreshing listings
 
 - `npm run refresh` checks the building sites a script can read and reports what changed. Add `-- --save` to write the changes, then review them, run the tests and push.
-- The **Refresh rents** workflow does the same every day, or on demand from the Actions tab. It opens a pull request with the changes and the report, or updates the one already open. Nothing is published until you merge it. If no site could be read, it files an issue instead. The Harlan's page has come back empty on GitHub's servers, so refresh that one from your own computer.
+- The **Refresh rents** workflow does the same every day, or on demand from the Actions tab. It opens a pull request with the changes and the report, or updates the one already open. Nothing is published until you merge it. If no site could be read, it files an issue instead.
 - The report also lists the buildings that need a browser or a phone call, and how long each price has left before it's hidden.
 - To support another site, add a reader to `scripts/readers.js`. A result is held back if no rents are found or a rent moves more than 25%.
 
