@@ -51,7 +51,7 @@
     "floorplans_url": "https://www.mckinley.com/apartments/michigan/ann-arbor/traver-crossing/",
     "robots": "allowed",
     "rents_in_html": "yes",
-    "checked": "2026-12-20",
+    "checked": "2026-12-22",
     "notes": "Unit-level rents are in embedded page data.",
     "manager_confirmed": true
   },
@@ -65,7 +65,7 @@
     "floorplans_url": "https://www.mckinley.com/apartments/michigan/ann-arbor/traver-courts/",
     "robots": "allowed",
     "rents_in_html": "yes",
-    "checked": "2026-12-20",
+    "checked": "2026-12-22",
     "notes": "Unit-level rents are in embedded page data; page showed a 2-bedroom at $1,649.",
     "manager_confirmed": true
   },
@@ -93,7 +93,7 @@
     "floorplans_url": "https://www.arborlandingsapts.com/floorplans/",
     "robots": "allowed",
     "rents_in_html": "yes",
-    "checked": "2026-12-20",
+    "checked": "2026-12-22",
     "notes": "Site says managed by an affiliate of The Solomon Organization. 2-bedroom starting rents $1,808 to $2,018 on 2026-12-20.",
     "manager_confirmed": true
   },
@@ -317,7 +317,7 @@
     "floorplans_url": "https://livetheharlan.com/floorplans/",
     "robots": "allowed",
     "rents_in_html": "yes",
-    "checked": "2026-12-20",
+    "checked": "2026-12-22",
     "notes": "Shows total and base rent; 2-bedrooms from $2,883 base, $2,982.95 total on 2026-12-20. liveharlan.com is a different property. Hines is the developer and ForRent contact; day-to-day manager unconfirmed.",
     "manager_confirmed": false
   },
@@ -359,7 +359,7 @@
     "floorplans_url": "https://www.slavikmanagement.com/property/green-brier/",
     "robots": "allowed",
     "rents_in_html": "yes",
-    "checked": "2026-12-20",
+    "checked": "2026-12-22",
     "notes": "2-bedrooms $1,469 to $1,559. Heat included.",
     "manager_confirmed": true
   },
@@ -373,7 +373,7 @@
     "floorplans_url": "https://www.slavikmanagement.com/property/pine-valley/",
     "robots": "allowed",
     "rents_in_html": "yes",
-    "checked": "2026-12-20",
+    "checked": "2026-12-22",
     "notes": "2-bedrooms $1,500 to $1,600, townhouse $2,100. Heat included.",
     "manager_confirmed": true
   },
@@ -415,7 +415,7 @@
     "floorplans_url": "https://www.mckinley.com/apartments/michigan/ann-arbor/meadowbrook-village/",
     "robots": "allowed",
     "rents_in_html": "yes",
-    "checked": "2026-12-20",
+    "checked": "2026-12-22",
     "notes": "Unit-level rents are in embedded page data. Two 2-bedrooms open, $1,749 and $1,909.",
     "manager_confirmed": true
   },
@@ -429,7 +429,7 @@
     "floorplans_url": "https://www.mckinley.com/apartments/michigan/ann-arbor/glencoe-hills/",
     "robots": "allowed",
     "rents_in_html": "yes",
-    "checked": "2026-12-20",
+    "checked": "2026-12-22",
     "notes": "Unit-level rents are in embedded page data. Available 2-bedrooms $1,249 to $1,429.",
     "manager_confirmed": true
   },
