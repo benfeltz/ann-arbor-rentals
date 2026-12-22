@@ -11,14 +11,18 @@
 <body class="map-page">
 <header>
   <h1>Ann Arbor rentals</h1>
-  <nav><a href="./index.html" aria-current="page">Map</a><a href="./companies.html">Housing companies</a></nav>
+  <nav><a href="./index.html" aria-current="page">Rentals</a><a href="./companies.html">Housing companies</a></nav>
+  <div id="screens" role="group" aria-label="Show">
+    <button type="button" value="map">Map</button><button type="button" value="list">List</button>
+  </div>
 </header>
 <main>
   <section id="map-box" aria-label="Map">
     <div id="map" role="region" aria-label="Map of Ann Arbor rentals"></div>
     <p id="map-status" role="status">Loading the map…</p>
     <details id="layers"><summary>Layers</summary><div id="layer-list"></div></details>
-    <ul id="legend" aria-label="Pin colors"></ul>
+    <p id="point-help" role="status"></p>
+    <ul id="peek" aria-label="Chosen building"></ul>
   </section>
   <section id="panel" aria-label="Apartments">
     <form id="filters">
@@ -42,8 +46,8 @@
         </label>
         <button type="button" id="set-point">Set my point</button>
         <button type="button" id="clear-point" hidden>Remove my point</button>
+        <button type="button" id="compare">Compare saved</button>
       </div>
-      <p id="point-help" class="meta" role="status"></p>
       <p id="save-warning" class="warn" role="status"></p>
       <details id="more">
         <summary>Filters</summary>
@@ -78,6 +82,11 @@
     <p class="meta">All are 2-bedrooms. Your shortlist and notes stay in this browser; they aren’t shared or copied to your other devices. Rents change quickly, so confirm with the building. Distances are straight lines. City layers stop at the city limits. Transit scheduling, geographic, and real-time data provided by permission of AAATA/TheRide. Stores from OpenStreetMap.</p>
   </section>
 </main>
+<dialog id="compare-box" aria-labelledby="compare-title">
+  <div class="top"><h2 id="compare-title">Saved buildings</h2><button type="button" id="compare-close">Close</button></div>
+  <p id="compare-help" class="meta"></p>
+  <div id="compare-table" tabindex="0" role="region" aria-labelledby="compare-title"></div>
+</dialog>
 <script type="module" src="/src/main.js"></script>
 </body>
 </html>

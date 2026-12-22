@@ -15,7 +15,7 @@ const area = (color, opacity = 0.25) => [
  */
 export const LAYERS = [
   {
-    id: 'bus-routes', group: 'Getting around', label: 'Bus routes', color: '#993399', on: true, level: 8, credit: THERIDE,
+    id: 'bus-routes', group: 'Getting around', label: 'Bus routes', color: '#993399', level: 8, credit: THERIDE,
     styles: [
       { type: 'line', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': ['get', 'color'], 'line-width': ['interpolate', ['linear'], ['zoom'], 11, 2, 15, 5], 'line-opacity': 0.75 } },
     ],

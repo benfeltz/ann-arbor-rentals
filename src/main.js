@@ -1,10 +1,12 @@
 import raw from '../data/listings.geojson?raw'
 import companies from '../data/companies.json'
 import places from '../data/places.json'
-import { monthlyCost } from './costs.js'
-import { el, link } from './dom.js'
+import { card } from './card.js'
+import { compareTable } from './compare.js'
+import { money, pinLabel } from './describe.js'
+import { el } from './dom.js'
 import {
-  DEFAULTS, TIERS, filterListings, fromGeoJSON, fromParams, miles, priceStatus, sortListings, tierOf, toParams,
+  DEFAULTS, TIERS, filterListings, fromGeoJSON, fromParams, sortListings, toParams,
 } from './listings.js'
 import { createLayerPanel } from './layer-panel.js'
 import { layersFromParam, layersToParam } from './layers.js'
@@ -77,84 +79,71 @@ function changeShortlist(name, change) {
   }
 }
 
-const money = (n) => `$${n.toLocaleString('en-US')}`
-const range = (min, max, format) => (min === max ? format(min) : `${format(min)} to ${format(max)}`)
-const day = (iso) => new Date(`${iso}T12:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
-const LAUNDRY = { yes: 'In unit', no: 'Shared', some: 'In some units', unknown: 'Not listed' }
+const noteOf = (name) => shortlist[name]?.note ?? ''
 
-function rentLines(l) {
-  const status = priceStatus(l.price_date, today)
-  if (status === 'expired') return [el('p', 'rent', 'Rent out of date'), el('p', 'warn', `Last seen ${day(l.price_date)}. Check with the building.`)]
-  const cost = monthlyCost(l)
-  const fees = l.rent_basis === 'total' ? 'Includes required fees'
-    : l.required_fees ? `Base rent, plus ${money(l.required_fees)} a month in required fees` : 'Base rent, required fees unknown'
-  const lines = [
-    el('p', 'rent', range(l.rent_min, l.rent_max, money)),
-    el('p', 'meta', `${fees} · as of ${day(l.price_date)}`),
-    el('p', 'estimate', `Estimate from the lowest rent: ${range(cost.min, cost.max, money)} with ${l.required_fees ? 'fees and utilities' : 'utilities'}`),
-  ]
-  if (status === 'old') lines.push(el('p', 'warn', 'This price is over 30 days old.'))
-  return lines
-}
-
-function shortlistControls(l) {
-  const { mark = null, note = '' } = shortlist[l.name] ?? {}
-  const toggle = (value, on, off) => {
-    const button = el('button', '', mark === value ? on : off)
-    button.type = 'button'
-    button.dataset.action = value
-    button.setAttribute('aria-label', `${mark === value ? on : off}: ${l.name}`)
-    button.addEventListener('click', () => {
-      changeShortlist(l.name, { mark: mark === value ? null : value })
-      render()
-    })
-    return button
-  }
-  const text = el('textarea')
-  text.value = note
-  text.rows = 2
-  text.placeholder = 'Add a private note'
-  text.setAttribute('aria-label', `Private note about ${l.name}`)
-  text.addEventListener('input', () => changeShortlist(l.name, { note: text.value }))
-  return el('div', 'shortlist', toggle('saved', '★ Saved', '☆ Save'), toggle('ruled_out', 'Put back', 'Rule out'), text)
-}
-
-function card(l) {
-  const name = el('button', 'name', l.name)
-  name.type = 'button'
-  name.setAttribute('aria-pressed', String(l.name === selected))
-  name.addEventListener('click', () => {
-    pick(l.name)
-    if (selected) map?.reveal(l)
-  })
-
-  const facts = el('dl')
-  const fact = (term, text) => text && facts.append(el('dt', '', term), el('dd', '', text))
-  const number = (n) => n.toLocaleString('en-US')
-  fact('Size', l.sqft_min ? `${range(l.sqft_min, l.sqft_max, number)} sq ft` : 'Not listed')
-  fact('Baths', l.baths_min ? range(l.baths_min, l.baths_max, number) : 'Not listed')
-  fact('Laundry', LAUNDRY[l.laundry])
-  fact('Heat', l.heat_included && 'Included in rent')
-  fact('Parking', l.parking)
-  fact('Available', l.availability)
-  fact('Area', l.in_city ? l.neighborhood : 'Outside city limits')
-  fact('Bus', `${l.bus_stop_mi} mi to ${l.bus_stop}${l.bus_lines.length ? ` · ${l.bus_lines.length === 1 ? 'line' : 'lines'} ${l.bus_lines.join(', ')}` : ''}`)
-  fact('Park', `${l.park_mi} mi to ${l.park}`)
-  fact('Shopping', Object.entries(l.shops_mi).map(([shop, mi]) => `${shop} ${mi} mi`).join(' · '))
-  fact('Flooding', l.in_floodplain && 'The pin is in a mapped floodplain')
-  fact('Offer', l.special)
-
+function cardOptions(l) {
   const company = companyOf.get(l.name)
-  const links = el('div', 'links', link(l.price_url, `Price source: ${l.price_source}`))
-  const own = company?.floorplans_url ?? company?.site_url
-  if (own && own !== l.price_url) links.append(link(own, 'Building site'))
+  return {
+    today, point,
+    mark: shortlist[l.name]?.mark ?? null,
+    note: noteOf(l.name),
+    ownSite: company?.floorplans_url ?? company?.site_url,
+    onMark(name, mark) {
+      changeShortlist(name, { mark })
+      render()
+    },
+    onNote: (name, note) => changeShortlist(name, { note }),
+  }
+}
 
-  const where = [l.area, l.address.replace(/, Ann Arbor, MI$/, ''), point && `${miles(l, point).toFixed(1)} mi from my point`]
-  const item = el('li', `card tier-${tierOf(l)}`, el('h2', '', name), el('p', 'meta', where.filter(Boolean).join(' · ')), ...rentLines(l), facts)
-  if (l.notes) item.append(el('p', '', l.notes))
-  item.append(links, shortlistControls(l))
-  item.dataset.name = l.name
-  return item
+const listCard = (l) => card(l, {
+  ...cardOptions(l),
+  open: l.name === selected,
+  onName(name) {
+    pick(name)
+    if (!selected) return
+    map?.reveal(l)
+    showCard(name)
+  },
+})
+
+/** On a phone, the chosen building's card sits over the map. */
+function renderPeek(l) {
+  const action = document.activeElement?.closest?.('#peek') && document.activeElement.dataset.action
+  if (!l) return $('peek').replaceChildren()
+  const close = el('button', 'close', '×')
+  close.type = 'button'
+  close.setAttribute('aria-label', 'Close')
+  close.addEventListener('click', () => pick(l.name))
+  $('peek').replaceChildren(card(l, {
+    ...cardOptions(l),
+    onName(name) {
+      setScreen('list')
+      showCard(name)
+      cardFor(name)?.querySelector('.name').focus({ preventScroll: true })
+    },
+  }), close)
+  if (action) $('peek').querySelector(`[data-action=${action}]`)?.focus()
+}
+
+function renderCompare() {
+  const saved = sortListings(inView(listings, shortlist, 'saved'), filters.sort, point)
+  $('compare-help').textContent = saved.length < 2 ? 'Save two or more buildings to see them side by side.'
+    : point ? '' : 'To add distances, close this and set your point.'
+  $('compare-table').replaceChildren(...(saved.length ? [compareTable(saved, {
+    today, point, noteOf,
+    onRemove(name) {
+      changeShortlist(name, { mark: null })
+      render()
+      $('compare-close').focus()
+    },
+  })] : []))
+}
+
+/** Phones show the list or the map, one at a time. Wider screens show both. */
+function setScreen(screen) {
+  document.body.dataset.screen = screen
+  for (const b of $('screens').children) b.setAttribute('aria-pressed', String(b.value === screen))
 }
 
 function pick(name) {
@@ -174,14 +163,14 @@ function render() {
   $('clear-point').hidden = !point
   $('set-point').textContent = picking ? 'Cancel' : point ? 'Move my point' : 'Set my point'
   form.elements.sort.querySelector('[value=distance]').disabled = !point
-  if (picking) $('point-help').textContent = 'Click the map to place your point. It’s saved only in this browser.'
-  else $('point-help').textContent = ''
+  $('point-help').textContent = picking ? 'Choose a spot on the map for your point. It’s saved only in this browser.' : ''
+  $('compare').textContent = `Compare saved (${marked('saved')})`
 
-  const focused = document.activeElement?.closest?.('.card')
+  const focused = document.activeElement?.closest?.('#listings .card')
   const action = document.activeElement?.dataset.action
   const position = focused ? [...$('listings').children].indexOf(focused) : -1
   const empty = show === 'saved' && !marked('saved') ? 'Nothing saved yet. Press Save on a building to add it.' : 'No buildings match.'
-  $('listings').replaceChildren(...(visible.length ? visible.map(card) : [el('li', 'empty', empty)]))
+  $('listings').replaceChildren(...(visible.length ? visible.map(listCard) : [el('li', 'empty', empty)]))
   if (focused) {
     // Keep the keyboard's place. When the card has gone, move to the one that took its spot.
     const same = cardFor(focused.dataset.name)
@@ -191,10 +180,13 @@ function render() {
   }
   map?.show(visible, selected, new Set(listings.filter((l) => shortlist[l.name]?.mark === 'saved').map((l) => l.name)))
   map?.setPicking(picking)
+  renderPeek(visible.find((l) => l.name === selected))
+  if ($('compare-box').open) renderCompare()
   saveLink()
 }
 
 const cardFor = (name) => [...$('listings').children].find((c) => c.dataset.name === name)
+const showCard = (name) => cardFor(name)?.scrollIntoView({ block: 'nearest' })
 
 function saveLink() {
   const p = toParams(filters)
@@ -258,7 +250,6 @@ for (const t of TIERS) {
   const box = el('input')
   Object.assign(box, { type: 'checkbox', name: 'tier', value: t.id })
   $('tiers').append(el('label', '', box, el('span', `dot tier-${t.id}`), t.label))
-  $('legend').append(el('li', '', el('span', `dot tier-${t.id}`), t.label))
 }
 for (const area of [...new Set(listings.map((l) => l.area))].sort()) form.elements.area.append(new Option(area, area))
 if (!listings.some((l) => l.area === filters.area)) filters.area = ''
@@ -281,6 +272,7 @@ addEventListener('storage', (e) => {
 })
 $('set-point').addEventListener('click', () => {
   picking = !picking
+  if (picking) setScreen('map')
   render()
 })
 $('clear-point').addEventListener('click', () => {
@@ -290,15 +282,27 @@ $('clear-point').addEventListener('click', () => {
   render()
 })
 
+for (const b of $('screens').children) b.addEventListener('click', () => setScreen(b.value))
+$('compare').addEventListener('click', () => {
+  renderCompare()
+  $('compare-box').showModal()
+})
+$('compare-close').addEventListener('click', () => $('compare-box').close())
+
+setScreen('map')
 fillForm()
 $('more').open = toParams({ ...filters, sort: DEFAULTS.sort }).size > 0
 const setStatus = (text) => { $('map-status').textContent = text }
 try {
   map = createMap({
     listings, view, setStatus,
+    labelOf: (l) => pinLabel(l, today),
+    clearOf: $('layers'),
     onPick(name) {
       pick(name)
-      if (selected) cardFor(name)?.scrollIntoView({ block: 'nearest' })
+      if (!selected) return
+      showCard(name)
+      map.liftAbove(listings.find((l) => l.name === name), $('peek').offsetHeight)
     },
     onClick(at) {
       if (!picking) return false
@@ -314,11 +318,13 @@ try {
   })
   map.setPoint(point)
   startLayers(map.overlays)
+  map.fit()
 } catch (err) {
   console.error(err)
   setStatus('This browser couldn’t start the map. The list still works.')
   $('set-point').disabled = true
   $('layers').hidden = true
+  setScreen('list')
 }
 render()
-if (selected) cardFor(selected)?.scrollIntoView({ block: 'nearest' })
+if (selected) showCard(selected)
