@@ -15,6 +15,7 @@ import { inView, parseShortlist, update } from './shortlist.js'
 
 const POINT_KEY = 'my-point'
 const SHORTLIST_KEY = 'shortlist'
+const LIST_KEY = 'list-hidden'
 const $ = (id) => document.getElementById(id)
 const form = $('filters')
 const listings = fromGeoJSON(JSON.parse(raw)).map((l) => ({ ...l, ...places[l.name] }))
@@ -107,7 +108,7 @@ const listCard = (l) => card(l, {
   },
 })
 
-/** On a phone, the chosen building's card sits over the map. */
+/** On a phone, or with the list hidden, the chosen building's card sits over the map. */
 function renderPeek(l) {
   const action = document.activeElement?.closest?.('#peek') && document.activeElement.dataset.action
   if (!l) return $('peek').replaceChildren()
@@ -119,6 +120,7 @@ function renderPeek(l) {
     ...cardOptions(l),
     onName(name) {
       setScreen('list')
+      setListHidden(false)
       showCard(name)
       cardFor(name)?.querySelector('.name').focus({ preventScroll: true })
     },
@@ -187,6 +189,25 @@ function render() {
 
 const cardFor = (name) => [...$('listings').children].find((c) => c.dataset.name === name)
 const showCard = (name) => cardFor(name)?.scrollIntoView({ block: 'nearest' })
+
+/** Wider screens can hide the list to give the map the whole page. */
+function setListHidden(hidden) {
+  document.body.classList.toggle('list-hidden', hidden)
+  $('toggle-list').textContent = hidden ? 'Show list' : 'Hide list'
+  $('toggle-list').setAttribute('aria-expanded', String(!hidden))
+  try {
+    if (hidden) localStorage.setItem(LIST_KEY, '1')
+    else localStorage.removeItem(LIST_KEY)
+  } catch { /* Storage is off: the choice lasts until the page closes. */ }
+}
+
+function listWasHidden() {
+  try {
+    return localStorage.getItem(LIST_KEY) === '1'
+  } catch {
+    return false
+  }
+}
 
 function saveLink() {
   const p = toParams(filters)
@@ -289,7 +310,13 @@ $('compare').addEventListener('click', () => {
 })
 $('compare-close').addEventListener('click', () => $('compare-box').close())
 
+$('toggle-list').addEventListener('click', () => {
+  setListHidden(!document.body.classList.contains('list-hidden'))
+  if (selected) showCard(selected)
+})
+
 setScreen('map')
+setListHidden(listWasHidden())
 fillForm()
 $('more').open = toParams({ ...filters, sort: DEFAULTS.sort }).size > 0
 const setStatus = (text) => { $('map-status').textContent = text }
@@ -302,7 +329,7 @@ try {
       pick(name)
       if (!selected) return
       showCard(name)
-      map.liftAbove(listings.find((l) => l.name === name), $('peek').offsetHeight)
+      map.liftAbove(listings.find((l) => l.name === name), $('peek'))
     },
     onClick(at) {
       if (!picking) return false
@@ -325,6 +352,8 @@ try {
   $('set-point').disabled = true
   $('layers').hidden = true
   setScreen('list')
+  setListHidden(false)
+  $('toggle-list').hidden = true
 }
 render()
 if (selected) showCard(selected)

@@ -121,11 +121,11 @@ export function createMap({ listings, view, setStatus, labelOf, clearOf, onPick,
       fitted = false
       map.panTo([listing.lng, listing.lat])
     },
-    /** Moves a pin up when a card of this height at the bottom would cover it. */
-    liftAbove(listing, cardHeight) {
-      const limit = map.getContainer().clientHeight - cardHeight - 80
-      const { y } = map.project([listing.lng, listing.lat])
-      if (!cardHeight || y <= limit) return
+    /** Moves a pin up when the card at the bottom would cover it. */
+    liftAbove(listing, card) {
+      const limit = map.getContainer().clientHeight - card.offsetHeight - 80
+      const { x, y } = map.project([listing.lng, listing.lat])
+      if (!card.offsetHeight || y <= limit || x < card.offsetLeft - 40) return
       fitted = false
       map.panBy([0, y - limit])
     },

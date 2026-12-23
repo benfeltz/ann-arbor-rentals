@@ -106,13 +106,24 @@ dialog::backdrop { background: #0008; }
 #compare-table :is(th[scope=row], thead td) { position: sticky; left: 0; z-index: 1; min-width: 96px; max-width: 110px; padding-left: 0; color: var(--mute); font-weight: 400; }
 #compare-table thead button { display: block; margin-top: 6px; }
 .empty { padding: 20px; border: 1px dashed var(--line); border-radius: 8px; color: var(--mute); }
-#peek { display: none; }
+#toggle-list, #screens button { min-height: 40px; margin: 4px 0; padding: 0 12px; font: inherit; font-size: 15px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); cursor: pointer; }
+#toggle-list { margin-left: auto; border-radius: 8px; }
+#peek { position: absolute; z-index: 3; display: none; margin: 0; padding: 0; list-style: none; }
+#peek .card { padding-right: 48px; background: var(--bg); box-shadow: 0 2px 8px #0004; }
+#peek p { margin: 4px 0 0; }
+.close { position: absolute; top: 0; right: 0; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font-size: 24px; cursor: pointer; }
+@media (min-width: 801px) {
+  .list-hidden main { grid-template-columns: 0 minmax(0, 1fr); }
+  .list-hidden #panel { display: none; }
+  .list-hidden #map-box { grid-column: 1 / -1; }
+  .list-hidden #peek:not(:empty) { display: block; right: 12px; bottom: 44px; width: 380px; }
+}
 @media (max-width: 800px) {
   /* The list and the map take turns. Both keep their size, so the map is ready when it's shown. */
   .map-page header { padding: 0 12px; }
-  .map-page h1 { display: none; }
+  .map-page h1, #toggle-list { display: none; }
   #screens { display: flex; margin-left: auto; }
-  #screens button { min-width: 56px; min-height: 40px; margin: 4px 0; font: inherit; font-size: 15px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); cursor: pointer; }
+  #screens button { min-width: 56px; }
   #screens button:first-child { border-radius: 8px 0 0 8px; }
   #screens button:last-child { border-radius: 0 8px 8px 0; border-left: 0; }
   #screens button[aria-pressed=true] { color: var(--bg); background: var(--acc); border-color: var(--acc); }
@@ -125,10 +136,7 @@ dialog::backdrop { background: #0008; }
   #panel { border: 0; }
   #layers { top: 8px; left: 8px; max-height: calc(100% - 16px); }
   #point-help { top: 60px; width: max-content; max-width: calc(100% - 24px); }
-  #peek:not(:empty) { position: absolute; z-index: 3; display: block; inset: auto 8px 36px; margin: 0; padding: 0; list-style: none; }
-  #peek .card { padding-right: 48px; background: var(--bg); box-shadow: 0 2px 8px #0004; }
-  #peek p { margin: 4px 0 0; }
-  .close { position: absolute; top: 0; right: 0; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font-size: 24px; cursor: pointer; }
+  #peek:not(:empty) { display: block; inset: auto 8px 36px; }
 }
 
 .page { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
