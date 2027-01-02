@@ -134,7 +134,7 @@
     "notes": null,
     "price_source": "Building site",
     "price_url": "https://www.mckinley.com/apartments/michigan/ann-arbor/traver-crossing/",
-    "price_date": "2026-12-22"
+    "price_date": "2027-01-02"
    }
   },
   {
@@ -152,7 +152,7 @@
     "area": "Northeast",
     "beds": 2,
     "rent_min": 1649,
-    "rent_max": 1869,
+    "rent_max": 1749,
     "rent_basis": "base",
     "required_fees": null,
     "heat_included": false,
@@ -168,7 +168,7 @@
     "notes": "The listing mentions stackable washers and dryers but not which units have them.",
     "price_source": "Building site",
     "price_url": "https://www.mckinley.com/apartments/michigan/ann-arbor/traver-courts/",
-    "price_date": "2026-12-22"
+    "price_date": "2027-01-02"
    }
   },
   {
@@ -219,8 +219,8 @@
     "address": "545 Landings Blvd, Ann Arbor, MI",
     "area": "West side",
     "beds": 2,
-    "rent_min": 1812,
-    "rent_max": 2022,
+    "rent_min": 1788,
+    "rent_max": 1996,
     "rent_basis": "base",
     "required_fees": null,
     "heat_included": false,
@@ -236,7 +236,7 @@
     "notes": null,
     "price_source": "Building site",
     "price_url": "https://www.arborlandingsapts.com/floorplans/",
-    "price_date": "2026-12-22"
+    "price_date": "2027-01-02"
    }
   },
   {
@@ -780,7 +780,7 @@
     "notes": null,
     "price_source": "Building site",
     "price_url": "https://livetheharlan.com/floorplans/",
-    "price_date": "2026-12-22"
+    "price_date": "2027-01-02"
    }
   },
   {
@@ -814,7 +814,7 @@
     "notes": null,
     "price_source": "Building site",
     "price_url": "https://www.slavikmanagement.com/property/green-brier/",
-    "price_date": "2026-12-22"
+    "price_date": "2027-01-02"
    }
   },
   {
@@ -848,7 +848,7 @@
     "notes": "The $2,100 plan is a townhouse with its own washer and dryer; other homes share laundry rooms.",
     "price_source": "Building site",
     "price_url": "https://www.slavikmanagement.com/property/pine-valley/",
-    "price_date": "2026-12-22"
+    "price_date": "2027-01-02"
    }
   },
   {
@@ -865,8 +865,8 @@
     "address": "2201 Glencoe Hills Dr, Ann Arbor, MI",
     "area": "East",
     "beds": 2,
-    "rent_min": 1249,
-    "rent_max": 1429,
+    "rent_min": 1199,
+    "rent_max": 1449,
     "rent_basis": "base",
     "required_fees": null,
     "heat_included": false,
@@ -877,12 +877,12 @@
     "laundry": "unknown",
     "parking": "Carport parking available",
     "garage": false,
-    "availability": "Now to Apr 2, 2027",
+    "availability": "Now to Apr 23, 2027",
     "special": "Free through Dec 31 on select 2-bedrooms",
     "notes": "The $1,249 rent is for one discounted home; the rest start at $1,349.",
     "price_source": "Building site",
     "price_url": "https://www.mckinley.com/apartments/michigan/ann-arbor/glencoe-hills/",
-    "price_date": "2026-12-22"
+    "price_date": "2027-01-02"
    }
   },
   {
@@ -899,7 +899,7 @@
     "address": "1550 Brookfield Dr, Ann Arbor, MI",
     "area": "Southwest",
     "beds": 2,
-    "rent_min": 1649,
+    "rent_min": 1749,
     "rent_max": 1749,
     "rent_basis": "base",
     "required_fees": null,
@@ -911,12 +911,12 @@
     "laundry": "unknown",
     "parking": "Assigned carports",
     "garage": false,
-    "availability": "Jan 2 to Jan 8, 2027",
+    "availability": "Jan 8, 2027",
     "special": null,
     "notes": null,
     "price_source": "Building site",
     "price_url": "https://www.mckinley.com/apartments/michigan/ann-arbor/meadowbrook-village/",
-    "price_date": "2026-12-22"
+    "price_date": "2027-01-02"
    }
   },
   {
